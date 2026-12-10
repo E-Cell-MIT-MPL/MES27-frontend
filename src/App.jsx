@@ -7,6 +7,7 @@ const authPaths = { signin: "/login", signup: "/register", reset: "/reset-passwo
 
 function modeFromPath() {
   const pathname = window.location.pathname.replace(/\/$/, "");
+  if (!pathname) return "home";
   if (pathname === authPaths.signup) return "signup";
   if (pathname === authPaths.reset) return "reset";
   return "signin";
@@ -84,7 +85,7 @@ export default function App() {
     run(action);
   }
 
-  function returnUrl(path = "/") {
+  function returnUrl(path) {
     return new URL(path, window.location.origin).href;
   }
 
@@ -92,7 +93,7 @@ export default function App() {
     runAuth(async () => {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: returnUrl(mode === "signup" ? authPaths.signup : "/") },
+        options: { redirectTo: returnUrl(mode === "signup" ? authPaths.signup : authPaths.signin) },
       });
       if (error) throw error;
     });
@@ -111,7 +112,7 @@ export default function App() {
         setNotice("Check your inbox for the confirmation link, then return here to sign in.");
       } else if (mode === "reset") {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: returnUrl(),
+          redirectTo: returnUrl(authPaths.reset),
         });
         if (error) throw error;
         setNotice("If this address has an account, a password reset link is on its way.");
@@ -168,13 +169,31 @@ export default function App() {
     });
   }
 
+  const header = (
+    <header className="topbar">
+      <div className="brand-mark" aria-hidden="true">M</div>
+      <div className="brand-copy"><strong>MES 2027</strong><span>Manipal Entrepreneurship Summit</span></div>
+    </header>
+  );
+
+  if (mode === "home" && !recoveryMode) {
+    return (
+      <div className="app-shell">
+        {header}
+        <main className="home-page intro-panel">
+          <h1>Manipal Entrepreneurship <em>Summit 2027</em></h1>
+          <div className="home-actions">
+            <a className="primary-button" href={authPaths.signup}>Register</a>
+            <a className="secondary-button" href={authPaths.signin}>Log in</a>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="brand-mark" aria-hidden="true">M</div>
-        <div className="brand-copy"><strong>MES 2027</strong><span>Manipal Entrepreneurship Summit</span></div>
-      </header>
-
+      {header}
       <main className="main-grid">
         <section className="intro-panel">
           <p className="eyebrow">MANIPAL ENTREPRENEURSHIP SUMMIT</p>
