@@ -18,6 +18,8 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordSetup, setPasswordSetup] = useState("offer");
   const [session, setSession] = useState(null);
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [profile, setProfile] = useState(initialProfile);
@@ -56,6 +58,9 @@ export default function App() {
       if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
       if (event === "SIGNED_OUT") {
         setRecoveryMode(false);
+        setPasswordSetup("offer");
+        setNewPassword("");
+        setConfirmPassword("");
       }
     });
 
@@ -129,13 +134,32 @@ export default function App() {
 
   function handleNewPassword(event) {
     event.preventDefault();
+    if (!recoveryMode && newPassword !== confirmPassword) {
+      setNotice("The passwords don’t match.");
+      return;
+    }
+
     runAuth(async () => {
       const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (!recoveryMode && error?.code === "reauthentication_needed") {
+        throw new Error("Sign out, sign in with Google again, then set your email password.");
+      }
       if (error) throw error;
       setNewPassword("");
       setRecoveryMode(false);
-      setNotice("Password updated. Your session is ready.");
+      setConfirmPassword("");
+      if (!recoveryMode) setPasswordSetup("later");
+      setNotice(recoveryMode
+        ? "Password updated. Your session is ready."
+        : "Password saved. You can now sign in with your email and password.");
     });
+  }
+
+  function deferPasswordSetup() {
+    setPasswordSetup("later");
+    setNewPassword("");
+    setConfirmPassword("");
+    setNotice("");
   }
 
   function handleProfileSubmit(event) {
@@ -168,6 +192,10 @@ export default function App() {
       setNotice("Signed out.");
     });
   }
+
+  const canSetEmailPassword = session?.user.email && session.user.identities?.some(
+    (identity) => identity.provider === "google",
+  );
 
   const header = (
     <header className="topbar">
@@ -224,7 +252,33 @@ export default function App() {
               <div className="action-row">
                 {apiUrl && <button className="primary-button" onClick={handleCheckProfile} disabled={busy}>Check profile</button>}
                 <button className="secondary-button" onClick={handleSignOut} disabled={busy}>Sign out</button>
+                {canSetEmailPassword && passwordSetup === "later" && (
+                  <button className="secondary-button" type="button" onClick={() => setPasswordSetup("editing")} disabled={busy}>Email password</button>
+                )}
               </div>
+              {canSetEmailPassword && passwordSetup !== "later" && (
+                <>
+                  <div className="divider" />
+                  <h3>Email password</h3>
+                  <p className="muted">Set a password if you’d like to sign in with your email as well as Google.</p>
+                  {passwordSetup === "editing" && (
+                    <form id="email-password-form" onSubmit={handleNewPassword}>
+                      <label htmlFor="setup-password">New password</label>
+                      <input id="setup-password" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+                      <label htmlFor="confirm-password">Confirm password</label>
+                      <input id="confirm-password" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                    </form>
+                  )}
+                  <div className="action-row">
+                    {passwordSetup === "editing" ? (
+                      <button className="primary-button" type="submit" form="email-password-form" disabled={busy}>Save password</button>
+                    ) : (
+                      <button className="primary-button" type="button" onClick={() => setPasswordSetup("editing")} disabled={busy}>Set a password</button>
+                    )}
+                    <button className="secondary-button" type="button" onClick={deferPasswordSetup} disabled={busy}>Set up later</button>
+                  </div>
+                </>
+              )}
               {apiUrl && <><div className="divider" />
               <h3>Complete your profile</h3>
               <p className="muted small">Add a few details to continue.</p>
