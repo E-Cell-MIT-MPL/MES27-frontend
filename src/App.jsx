@@ -1,0 +1,226 @@
+import { useEffect, useState } from "react";
+import { apiUrl, callMesApi } from "./lib/api.js";
+import { supabase } from "./lib/supabase.js";
+
+const initialProfile = { name: "", phone: "", userType: "MIT", regNumber: "" };
+
+export default function App() {
+  const [mode, setMode] = useState("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [session, setSession] = useState(null);
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [profile, setProfile] = useState(initialProfile);
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (error) setNotice(error.message);
+      setSession(data.session);
+    });
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!active) return;
+      setSession(nextSession);
+      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
+      if (event === "SIGNED_OUT") {
+        setRecoveryMode(false);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.subscription.unsubscribe();
+    };
+  }, []);
+
+  async function run(action) {
+    setBusy(true);
+    setNotice("");
+    try {
+      await action();
+    } catch (error) {
+      setNotice(error.message || "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function runAuth(action) {
+    if (!supabase) {
+      setNotice("Sign-in is being prepared. Please try again shortly.");
+      return;
+    }
+    run(action);
+  }
+
+  function returnUrl() {
+    return `${window.location.origin}/`;
+  }
+
+  function handleGoogle() {
+    runAuth(async () => {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: returnUrl() },
+      });
+      if (error) throw error;
+    });
+  }
+
+  function handleEmailSubmit(event) {
+    event.preventDefault();
+    runAuth(async () => {
+      if (mode === "signup") {
+        const { error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { emailRedirectTo: returnUrl() },
+        });
+        if (error) throw error;
+        setNotice("Check your inbox for the confirmation link, then return here to sign in.");
+      } else if (mode === "reset") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: returnUrl(),
+        });
+        if (error) throw error;
+        setNotice("If this address has an account, a password reset link is on its way.");
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (error) throw error;
+        setNotice("Signed in successfully.");
+      }
+    });
+  }
+
+  function handleNewPassword(event) {
+    event.preventDefault();
+    runAuth(async () => {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      setNewPassword("");
+      setRecoveryMode(false);
+      setNotice("Password updated. Your session is ready.");
+    });
+  }
+
+  function handleProfileSubmit(event) {
+    event.preventDefault();
+    run(async () => {
+      await callMesApi("/auth/profile", session.access_token, {
+        method: "POST",
+        body: JSON.stringify({
+          name: profile.name.trim(),
+          phone: profile.phone.trim(),
+          userType: profile.userType,
+          ...(profile.userType === "MIT" ? { regNumber: profile.regNumber.trim() } : {}),
+        }),
+      });
+      setNotice("Your profile was saved.");
+    });
+  }
+
+  function handleCheckProfile() {
+    run(async () => {
+      await callMesApi("/auth/me", session.access_token);
+      setNotice("Your profile was loaded.");
+    });
+  }
+
+  function handleSignOut() {
+    run(async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      setNotice("Signed out.");
+    });
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="brand-mark" aria-hidden="true">M</div>
+        <div className="brand-copy"><strong>MES 2027</strong><span>Manipal Entrepreneurship Summit</span></div>
+      </header>
+
+      <main className="main-grid">
+        <section className="intro-panel">
+          <p className="eyebrow">MANIPAL ENTREPRENEURSHIP SUMMIT</p>
+          <h1>Your MES journey<br /><em>starts here.</em></h1>
+          <p className="intro-copy">
+            Sign in or create an account to get started.
+          </p>
+        </section>
+
+        <section className="work-panel">
+          {notice && <div className="notice" role="status">{notice}</div>}
+
+          {recoveryMode ? (
+            <div className="card">
+              <p className="card-kicker">ACCOUNT RECOVERY</p>
+              <h2>Choose a new password</h2>
+              <form onSubmit={handleNewPassword}>
+                <label htmlFor="new-password">New password</label>
+                <input id="new-password" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+                <button className="primary-button" disabled={busy}>Update password</button>
+              </form>
+            </div>
+          ) : session ? (
+            <div className="card signed-in-card">
+              <p className="card-kicker">WELCOME BACK</p>
+              <h2>You’re signed in.</h2>
+              <p className="muted">Signed in as {session.user.email || "your account"}.</p>
+              <div className="action-row">
+                {apiUrl && <button className="primary-button" onClick={handleCheckProfile} disabled={busy}>Check profile</button>}
+                <button className="secondary-button" onClick={handleSignOut} disabled={busy}>Sign out</button>
+              </div>
+              {apiUrl && <><div className="divider" />
+              <h3>Complete your profile</h3>
+              <p className="muted small">Add a few details to continue.</p>
+              <form onSubmit={handleProfileSubmit} className="profile-form">
+                <label htmlFor="profile-name">Name</label>
+                <input id="profile-name" value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} required />
+                <label htmlFor="profile-phone">Phone</label>
+                <input id="profile-phone" type="tel" value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} required />
+                <label htmlFor="profile-type">Category</label>
+                <select id="profile-type" value={profile.userType} onChange={(e) => setProfile({ ...profile, userType: e.target.value })}>
+                  <option value="MIT">MIT / MAHE</option>
+                  <option value="NON_MIT">Non-MAHE</option>
+                </select>
+                {profile.userType === "MIT" && <><label htmlFor="profile-reg">Registration number</label><input id="profile-reg" value={profile.regNumber} onChange={(e) => setProfile({ ...profile, regNumber: e.target.value })} required /></>}
+                <button className="secondary-button" disabled={busy}>Save profile</button>
+              </form>
+              </>}
+            </div>
+          ) : (
+            <div className="card">
+              <p className="card-kicker">WELCOME TO MES</p>
+              <h2>{mode === "signup" ? "Create your account" : mode === "reset" ? "Reset your password" : "Sign in"}</h2>
+              <p className="muted">{mode === "signup" ? "Use your email, or continue with Google." : mode === "reset" ? "We’ll email a recovery link if an account exists." : "Choose the sign-in method that works for you."}</p>
+              {mode !== "reset" && <><button className="google-button" type="button" onClick={handleGoogle} disabled={busy}><span className="google-g" aria-hidden="true">G</span> Continue with Google</button><div className="or-row"><span>or use email</span></div></>}
+              <form onSubmit={handleEmailSubmit}>
+                <label htmlFor="email">Email address</label>
+                <input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                {mode !== "reset" && <><label htmlFor="password">Password</label><input id="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={mode === "signup" ? 8 : undefined} placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required /></>}
+                <button className="primary-button" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create account" : mode === "reset" ? "Send reset link" : "Sign in with email"}</button>
+              </form>
+              <div className="form-links">
+                {mode !== "signin" && <button type="button" onClick={() => { setMode("signin"); setNotice(""); }}>Back to sign in</button>}
+                {mode !== "signup" && <button type="button" onClick={() => { setMode("signup"); setNotice(""); }}>Create account</button>}
+                {mode !== "reset" && <button type="button" onClick={() => { setMode("reset"); setNotice(""); }}>Forgot password?</button>}
+              </div>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
