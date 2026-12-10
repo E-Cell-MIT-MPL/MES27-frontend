@@ -114,7 +114,7 @@ export default function App() {
           options: { emailRedirectTo: returnUrl(authPaths.signup) },
         });
         if (error) throw error;
-        setNotice("Check your inbox for the confirmation link, then return here to sign in.");
+        setNotice("If you’re new to MES, check your inbox for a confirmation link. If you already have an account, go back to sign in with your password or continue with Google.");
       } else if (mode === "reset") {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
           redirectTo: returnUrl(authPaths.reset),
