@@ -3,9 +3,17 @@ import { apiUrl, callMesApi } from "./lib/api.js";
 import { supabase } from "./lib/supabase.js";
 
 const initialProfile = { name: "", phone: "", userType: "MIT", regNumber: "" };
+const authPaths = { signin: "/login", signup: "/register", reset: "/reset-password" };
+
+function modeFromPath() {
+  const pathname = window.location.pathname.replace(/\/$/, "");
+  if (pathname === authPaths.signup) return "signup";
+  if (pathname === authPaths.reset) return "reset";
+  return "signin";
+}
 
 export default function App() {
-  const [mode, setMode] = useState("signin");
+  const [mode, setMode] = useState(modeFromPath);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -14,6 +22,22 @@ export default function App() {
   const [profile, setProfile] = useState(initialProfile);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    function syncMode() {
+      setMode(modeFromPath());
+      setNotice("");
+    }
+
+    window.addEventListener("popstate", syncMode);
+    return () => window.removeEventListener("popstate", syncMode);
+  }, []);
+
+  function navigateToMode(nextMode) {
+    window.history.pushState(null, "", authPaths[nextMode]);
+    setMode(nextMode);
+    setNotice("");
+  }
 
   useEffect(() => {
     if (!supabase) return;
@@ -60,15 +84,15 @@ export default function App() {
     run(action);
   }
 
-  function returnUrl() {
-    return `${window.location.origin}/`;
+  function returnUrl(path = "/") {
+    return new URL(path, window.location.origin).href;
   }
 
   function handleGoogle() {
     runAuth(async () => {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: returnUrl() },
+        options: { redirectTo: returnUrl(mode === "signup" ? authPaths.signup : "/") },
       });
       if (error) throw error;
     });
@@ -81,7 +105,7 @@ export default function App() {
         const { error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: returnUrl() },
+          options: { emailRedirectTo: returnUrl(authPaths.signup) },
         });
         if (error) throw error;
         setNotice("Check your inbox for the confirmation link, then return here to sign in.");
@@ -213,9 +237,9 @@ export default function App() {
                 <button className="primary-button" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create account" : mode === "reset" ? "Send reset link" : "Sign in with email"}</button>
               </form>
               <div className="form-links">
-                {mode !== "signin" && <button type="button" onClick={() => { setMode("signin"); setNotice(""); }}>Back to sign in</button>}
-                {mode !== "signup" && <button type="button" onClick={() => { setMode("signup"); setNotice(""); }}>Create account</button>}
-                {mode !== "reset" && <button type="button" onClick={() => { setMode("reset"); setNotice(""); }}>Forgot password?</button>}
+                {mode !== "signin" && <button type="button" onClick={() => navigateToMode("signin")}>Back to sign in</button>}
+                {mode !== "signup" && <button type="button" onClick={() => navigateToMode("signup")}>Create account</button>}
+                {mode !== "reset" && <button type="button" onClick={() => navigateToMode("reset")}>Forgot password?</button>}
               </div>
             </div>
           )}
