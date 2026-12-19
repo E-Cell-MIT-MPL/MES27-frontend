@@ -10,8 +10,6 @@ import { EVENT, FAQS, PERKS } from '../data/content.js';
 import Speakers from '../../speakers/Speakers.jsx';
 import Agenda from '../../agenda/Agenda.jsx';
 import Sponsors from '../../sponsors/Sponsors.jsx';
-// Program pillars from the MES X site (MESX_V1)
-import Pillars from '../pillars/Pillars.jsx';
 
 export function PassCard() {
   return (
@@ -32,7 +30,7 @@ export function PassCard() {
 
 /*
  * Home page, top to bottom (the arrival intro plays over it first, see src/site/intro):
- *   tower-game landing · pillars · agenda · events · speakers · sponsors · passes ·
+ *   tower-game landing · agenda · events · speakers · sponsors · passes ·
  *   gallery · games · FAQ · (footer, in App)
  */
 export default function Home() {
@@ -40,12 +38,6 @@ export default function Home() {
     <>
       <TowerGame />
       <Marquee items={['MES 2027', 'Edition X', 'NIRMAN', 'MIT Manipal', 'Passes soon', 'Build something']} />
-
-      {/* ---------- Build · Learn · Connect · Launch (from MES X) ---------- */}
-      <div className="team-section" data-tone="sepia">
-        <Pillars />
-      </div>
-      <MosaicSeam from="sepia" to="linen" seed={2} />
 
       {/* ---------- the ascent route, then the events along it ---------- */}
       <div className="team-section" data-tone="linen">

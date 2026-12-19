@@ -19,18 +19,17 @@ On arrival an intro plays over the page (`src/site/intro`): the MES 01 → X ope
 | Order | Section | Folder |
 |---|---|---|
 | 1 | Tower game landing | `src/site/game` |
-| 2 | Build · Learn · Connect · Launch pillars (from MESX_V1) | `src/site/pillars` |
-| 3 | Agenda, "The Ascent Route" | `src/agenda` |
-| 4 | Events (Inauguration, Conceptiō, Pitch Tank…), drawn in the agenda's style | `src/site/components/EventsAscent.jsx` |
-| 5 | Speakers | `src/speakers` |
-| 6 | Sponsors | `src/sponsors` |
-| 7 | Passes | `src/site/pages/Home.jsx` |
-| 8 | Gallery, "Picture the possibility" | `GallerySection` in `src/site/components/Experience.jsx` |
-| 9 | Games (arcade) | `src/site/game/Arcade.jsx`, `ArcadeSection` in `src/site/components/Experience.jsx` |
-| 10 | FAQ | `src/site/pages/Home.jsx` |
-| 11 | Footer | `src/footer` |
+| 2 | Agenda, "The Ascent Route" | `src/agenda` |
+| 3 | Events (Inauguration, Conceptiō, Pitch Tank…), drawn in the agenda's style | `src/site/components/EventsAscent.jsx` |
+| 4 | Speakers | `src/speakers` |
+| 5 | Sponsors | `src/sponsors` |
+| 6 | Passes | `src/site/pages/Home.jsx` |
+| 7 | Gallery, "Picture the possibility" | `GallerySection` in `src/site/components/Experience.jsx` |
+| 8 | Games (arcade) | `src/site/game/Arcade.jsx`, `ArcadeSection` in `src/site/components/Experience.jsx` |
+| 9 | FAQ | `src/site/pages/Home.jsx` |
+| 10 | Footer | `src/footer` |
 
-Not used any more (safe to delete): `src/site/intro/originFilm.js`, `src/site/intro/wordmark-light.webp`, `src/site/components/SummitAscent.jsx`, `src/site/components/summit-ascent.css`, `src/site/components/Events.jsx`.
+Not used any more (safe to delete): `src/site/intro/originFilm.js`, `src/site/intro/wordmark-light.webp`, `src/site/components/SummitAscent.jsx`, `src/site/components/summit-ascent.css`, `src/site/components/Events.jsx`, `src/site/pillars/`.
 
 `src/site/styles/sections.css` is the only glue: it stops the shell's global type rules from leaking into the team sections. The nav list lives in `src/site/data/content.js` and `src/footer/footerData.js` (keep them the same).
 
