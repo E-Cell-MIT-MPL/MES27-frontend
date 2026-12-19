@@ -12,9 +12,9 @@ export const NAV = [
   { to: '/summit', label: 'Summit' },
   { to: '/events', label: 'Events' },
   { to: '/speakers', label: 'Speakers' },
+  { to: '/agenda', label: 'Agenda' },
+  { to: '/sponsors', label: 'Sponsors' },
   { to: '/about', label: 'About' },
   { to: '/team', label: 'Team' },
   { to: '/faq', label: 'FAQ' },
-  { to: '/arcade', label: 'Arcade' },
-  { to: '/gallery', label: 'Gallery' },
 ];

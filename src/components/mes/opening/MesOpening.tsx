@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./mesOpening.css";
 import {
   createMesOpeningFilm,
   type MesOpeningEdition,
@@ -86,7 +87,7 @@ export default function MesOpening({
   return (
     <section
       ref={sectionRef}
-      className="relative h-[100svh] min-h-[480px] w-full overflow-hidden"
+      className="mes-opening"
       style={{
         background:
           "linear-gradient(to bottom, #160000 0%, #160000 72%, rgba(22,0,0,0) 100%)",
@@ -95,14 +96,14 @@ export default function MesOpening({
     >
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 h-full w-full"
+        className="mes-opening-canvas"
         aria-hidden="true"
       />
 
       {still && (
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fffaf0]"
+          className="mes-opening-star"
           style={{
             boxShadow:
               "0 0 18px 8px rgba(255,214,150,.55), 0 0 120px 60px rgba(224,170,120,.14)",
@@ -111,9 +112,7 @@ export default function MesOpening({
       )}
 
       <p
-        className={`pointer-events-none absolute bottom-[14svh] left-1/2 w-[min(90vw,40rem)] -translate-x-1/2 text-center font-serif text-lg italic font-light tracking-[.01em] text-[rgba(245,240,225,.66)] transition-opacity duration-[2400ms] ease-out sm:text-2xl ${
-          awake ? "opacity-100" : "opacity-0"
-        }`}
+        className={`mes-opening-tagline${awake ? " is-awake" : ""}`}
       >
         {tagline}
       </p>
@@ -122,16 +121,12 @@ export default function MesOpening({
         <button
           type="button"
           onClick={replay}
-          className={`absolute right-4 top-20 z-10 inline-flex items-center gap-2 py-2 text-[10px] font-semibold uppercase tracking-[.2em] text-[rgba(224,201,138,.62)] transition-[opacity,color] duration-700 hover:text-[#FFE6B0] focus-visible:text-[#FFE6B0] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[rgba(224,201,138,.6)] sm:right-8 sm:top-24 ${
-            canReplay
-              ? "opacity-100"
-              : "pointer-events-none invisible opacity-0"
-          }`}
+          className={`mes-opening-replay${canReplay ? " is-ready" : ""}`}
         >
           <svg
             viewBox="0 0 20 20"
             aria-hidden="true"
-            className="h-3.5 w-3.5 fill-none stroke-current"
+            className="mes-opening-replay-icon"
             strokeWidth={1.4}
             strokeLinecap="round"
             strokeLinejoin="round"

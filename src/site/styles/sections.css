@@ -1,0 +1,32 @@
+/* =====================================================================
+   Glue between the NIRMAN shell (nirman-unified) and the team sections
+   in src/speakers, src/agenda, src/sponsors, src/footer and the opening
+   film in src/components/mes/opening. Each section keeps its own styles;
+   this file only stops the shell's global rules leaking into them.
+   ===================================================================== */
+
+/* Opening film: dark plate behind the canvas so its fade lands on sepia, not on the page linen */
+.opening-wrap { background: #2D0000; }
+.opening-wrap .mes-opening { background: linear-gradient(to bottom, #160000 0%, #160000 72%, #2D0000 100%) !important; }
+
+/* Team sections paint their own backgrounds; the wrapper only carries the tone for the nav */
+.team-section { position: relative; }
+
+/* Agenda: the shell styles h1–h3 in its display face. Give the agenda its own type back. */
+.agenda :where(h1, h2, h3, h4) { font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; }
+.agenda p { margin: 0; }
+/* sticky filter bar sits under the shell's 72px nav */
+.agenda { --nav-h: 72px; line-height: normal; }
+
+/* Speakers: shell h2/h3 rules set letter-spacing that the section doesn't override */
+.speaker-section h2, .speaker-section h3 { letter-spacing: normal; }
+.speaker-section .speaker-heading h2 { letter-spacing: -0.075em; }
+
+/* Sponsors: keep the shell's global p margin out */
+.mes-sponsors p { margin: 0; }
+
+/* Footer: the team footer is the same arch footer the shell used */
+.nirman-footer { position: relative; z-index: 1; }
+
+/* the opening film's replay button sits under the fixed nav */
+@media (min-width: 640px) { .mes-opening-replay { top: 6.5rem; } }

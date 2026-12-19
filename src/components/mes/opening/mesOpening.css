@@ -1,0 +1,28 @@
+/* Plain-CSS version of the Tailwind classes the opening film used in the Next.js site. */
+.mes-opening { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
+.mes-opening-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mes-opening-star {
+  position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 999px; background: #fffaf0;
+  transform: translate(-50%, -50%);
+}
+.mes-opening-tagline {
+  pointer-events: none; position: absolute; bottom: 14vh; bottom: 14svh; left: 50%; width: min(90vw, 40rem); margin: 0;
+  transform: translateX(-50%); text-align: center;
+  font: italic 300 1.125rem/1.75rem 'Newsreader', 'EB Garamond', Georgia, serif; letter-spacing: .01em;
+  color: rgba(245, 240, 225, .66); opacity: 0; transition: opacity 2400ms ease-out;
+}
+.mes-opening-tagline.is-awake { opacity: 1; }
+.mes-opening-replay {
+  position: absolute; right: 1rem; top: 5rem; z-index: 10; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 0;
+  font: 600 10px/1 'DM Sans', system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(224, 201, 138, .62); background: none; border: 0; cursor: pointer;
+  transition: opacity 700ms, color 700ms; opacity: 0; visibility: hidden; pointer-events: none;
+}
+.mes-opening-replay.is-ready { opacity: 1; visibility: visible; pointer-events: auto; }
+.mes-opening-replay:hover, .mes-opening-replay:focus-visible { color: #FFE6B0; }
+.mes-opening-replay:focus-visible { outline: 1px solid rgba(224, 201, 138, .6); outline-offset: 4px; }
+.mes-opening-replay-icon { width: .875rem; height: .875rem; fill: none; stroke: currentColor; }
+@media (min-width: 640px) {
+  .mes-opening-tagline { font-size: 1.5rem; line-height: 2rem; }
+  .mes-opening-replay { right: 2rem; top: 6rem; }
+}
