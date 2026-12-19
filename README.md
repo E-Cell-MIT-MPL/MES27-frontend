@@ -18,15 +18,17 @@ On arrival an intro plays over the page (`src/site/intro`): the MES 01 → X ope
 
 | Order | Section | Folder |
 |---|---|---|
-| 1 | Tower game landing | `src/site` |
+| 1 | Tower game landing | `src/site/game` |
 | 2 | Build · Learn · Connect · Launch pillars (from MESX_V1) | `src/site/pillars` |
-| 3–4 | Summit, Events | `src/site` |
+| 3 | Agenda, "The Ascent Route" | `src/agenda` |
+| 4 | Summit, drawn in the agenda's style | `src/site/components/SummitAscent.jsx` |
 | 5 | Speakers | `src/speakers` |
-| 6 | Agenda | `src/agenda` |
-| 7 | Passes | `src/site` |
-| 8 | Sponsors (directly after Passes) | `src/sponsors` |
-| 9 | FAQ, Nirman idea, Arcade, Gallery, Wall | `src/site` |
-| 10 | Footer | `src/footer` |
+| 6 | Sponsors | `src/sponsors` |
+| 7 | Passes | `src/site/pages/Home.jsx` |
+| 8 | Games (arcade) | `src/site/game/Arcade.jsx`, `ArcadeSection` in `src/site/components/Experience.jsx` |
+| 9 | Gallery, "Picture the possibility" | `GallerySection` in `src/site/components/Experience.jsx` |
+| 10 | FAQ | `src/site/pages/Home.jsx` |
+| 11 | Footer | `src/footer` |
 
 `src/site/styles/sections.css` is the only glue: it stops the shell's global type rules from leaking into the team sections. The nav list lives in `src/site/data/content.js` and `src/footer/footerData.js` (keep them the same).
 

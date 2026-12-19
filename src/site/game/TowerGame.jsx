@@ -149,7 +149,7 @@ export default function TowerGame() {
           <p className="hero-where">{EVENT.venue} · {EVENT.dates}</p>
           <div className="hero-ctas">
             <a className="btn btn-red btn-big" href={EVENT.passUrl} >Get your pass · {EVENT.passPrice}</a>
-            <a className="btn btn-paper" href="#/events">See the events</a>
+            <a className="btn btn-paper" href="#/agenda">See the agenda</a>
           </div>
           <p className="hero-play-note">Your first challenge starts here. Tap to drop a slab, build your tower and unlock the summit story.</p>
         </div>

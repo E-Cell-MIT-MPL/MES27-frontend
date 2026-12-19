@@ -61,7 +61,7 @@ const FILTERS = ['all', ...Object.keys(TYPES)];
 const fmtM = (value) => Math.round(value).toLocaleString('en-US');
 
 // standalone: render the stand-in nav used by the preview page. The site has its own nav.
-export default function Agenda({ standalone = true }) {
+export default function Agenda({ standalone = true, eyebrow = '04 · Agenda' }) {
   const [filter, setFilter] = useState('all');
   const [openSessions, setOpenSessions] = useState({});
   const [geometry, setGeometry] = useState(null);
@@ -350,7 +350,7 @@ export default function Agenda({ standalone = true }) {
       <section className="agenda" id="agenda" aria-labelledby="ag-title">
         <header className="ag-head">
           <div>
-            <p className="eyebrow">04 · Agenda</p>
+            <p className="eyebrow">{eyebrow}</p>
             <h2 className="ag-title" id="ag-title">
               The Ascent<br />Route.
             </h2>

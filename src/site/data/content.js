@@ -16,15 +16,15 @@ export const EVENT = {
 };
 
 export const NAV = [
-  { to: '/play', label: 'Play' },
-  { to: '/summit', label: 'Summit' },
-  { to: '/events', label: 'Events' },
-  { to: '/speakers', label: 'Speakers' },
   { to: '/agenda', label: 'Agenda' },
+  { to: '/summit', label: 'Summit' },
+  { to: '/speakers', label: 'Speakers' },
   { to: '/sponsors', label: 'Sponsors' },
+  { to: '/tickets', label: 'Passes' },
+  { to: '/arcade', label: 'Games' },
+  { to: '/faq', label: 'FAQ' },
   { to: '/about', label: 'About' },
   { to: '/team', label: 'Team' },
-  { to: '/faq', label: 'FAQ' },
 ];
 
 /* A decade of MES (figures as published on the MES 2027 site) */
