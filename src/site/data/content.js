@@ -17,7 +17,7 @@ export const EVENT = {
 
 export const NAV = [
   { to: '/agenda', label: 'Agenda' },
-  { to: '/summit', label: 'Summit' },
+  { to: '/events', label: 'Events' },
   { to: '/speakers', label: 'Speakers' },
   { to: '/sponsors', label: 'Sponsors' },
   { to: '/tickets', label: 'Passes' },

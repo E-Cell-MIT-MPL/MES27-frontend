@@ -1,6 +1,6 @@
 import TowerGame from '../game/TowerGame.jsx';
 import { ArcadeSection, GallerySection, NirmanSecret } from '../components/Experience.jsx';
-import SummitAscent from '../components/SummitAscent.jsx';
+import EventsAscent from '../components/EventsAscent.jsx';
 import Marquee from '../components/Marquee.jsx';
 import MosaicSeam from '../mosaic/MosaicSeam.jsx';
 import { toRoman } from '../game/NumeralRush.jsx';
@@ -32,8 +32,8 @@ export function PassCard() {
 
 /*
  * Home page, top to bottom (the arrival intro plays over it first, see src/site/intro):
- *   tower-game landing · pillars · agenda · summit · speakers · sponsors · passes ·
- *   games · gallery · FAQ · (footer, in App)
+ *   tower-game landing · pillars · agenda · events · speakers · sponsors · passes ·
+ *   gallery · games · FAQ · (fade) · (footer, in App)
  */
 export default function Home() {
   return (
@@ -47,10 +47,10 @@ export default function Home() {
       </div>
       <MosaicSeam from="sepia" to="linen" seed={2} />
 
-      {/* ---------- the ascent route, then the summit it climbs to ---------- */}
+      {/* ---------- the ascent route, then the events along it ---------- */}
       <div className="team-section" data-tone="linen">
         <Agenda standalone={false} eyebrow="I · Agenda" />
-        <SummitAscent />
+        <EventsAscent />
       </div>
 
       <MosaicSeam from="linen" to="red" seed={6} />
@@ -81,11 +81,11 @@ export default function Home() {
         </div>
       </section>
 
-      <MosaicSeam from="sepia" to="pine" seed={7} />
-      <ArcadeSection />
-      <MosaicSeam from="pine" to="linen" seed={9} />
+      <MosaicSeam from="sepia" to="linen" seed={7} />
       <GallerySection />
-      <MosaicSeam from="linen" to="olive" seed={8} />
+      <MosaicSeam from="linen" to="pine" seed={9} />
+      <ArcadeSection />
+      <MosaicSeam from="pine" to="olive" seed={8} />
 
       {/* ---------- faq, in the arched window ---------- */}
       <section id="faq" className="section" data-tone="olive">
@@ -108,7 +108,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-      <MosaicSeam from="olive" to="pine" seed={5} />
+      {/* the FAQ's light green fades smoothly into the footer's pine */}
+      <div className="tone-fade" aria-hidden="true" />
       <NirmanSecret />
     </>
   );

@@ -56,3 +56,8 @@
 }
 .unified-arcade .arcade-hint { display: none; margin: -6px 0 12px; font-size: 13px; color: rgba(245, 240, 225, .7); }
 @media (max-width: 900px) { .unified-arcade .arcade-hint { display: block; } }
+
+/* ---------- FAQ (olive) into the footer (pine): one smooth gradient, no seam ---------- */
+.tone-fade { height: clamp(160px, 22vw, 300px); background: linear-gradient(to bottom, #B4B387 0%, #87875A 38%, #4A5130 70%, #1E230F 100%); }
+#faq + .tone-fade { margin-top: -1px; }
+.nirman-footer.footer { padding-top: 24px; }

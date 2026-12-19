@@ -16,7 +16,7 @@ const PAGES = { home: Home, about: About, team: Team, pass: Pass };
 const TITLES = { home: 'NIRMAN · MES 2027', about: 'About E-Cell · MES 2027', team: 'Team · MES 2027', pass: 'Get your pass · MES 2027' };
 
 const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-// Arrival: the MES 01 → X opening film, then the MES X origin, then the tower-game landing page
+// Arrival: the MES 01 → X opening film from the team repo, then the tower-game landing page
 // (src/site/intro). Set SHOW_GATEWAY to true to use nirman-unified's click-to-enter forum instead.
 const SHOW_GATEWAY = false;
 if (reduced) openGate();

@@ -1,0 +1,67 @@
+/* Events in the Ascent Route's visual language (see src/agenda/agenda.css) */
+.events-ascent {
+  --sepia: #2D0000; --sanguine: #963232; --linen: #F5F0E1; --camo: #87875A; --pine: #1E230F;
+  --ink-soft: color-mix(in srgb, var(--sepia) 62%, var(--linen));
+  --line: color-mix(in srgb, var(--sepia) 14%, var(--linen));
+  --f-display: "Archivo", "MESX Archivo", "Arial Black", system-ui, sans-serif;
+  --f-serif: "Newsreader", "MESX Newsreader", Georgia, serif;
+  position: relative; overflow: clip;
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 56px) clamp(80px, 10vw, 140px);
+  background: var(--linen); color: var(--sepia); font-family: var(--f-display); line-height: normal;
+}
+.events-ascent::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--sanguine) 22%, transparent) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, transparent 70%);
+          mask-image: linear-gradient(to bottom, transparent, #000 25%, transparent 70%);
+}
+.events-ascent > * { position: relative; max-width: 1320px; margin-left: auto; margin-right: auto; }
+.events-ascent :where(h2, h3, h4, p, ol, li) { margin: 0; padding: 0; font: inherit; letter-spacing: normal; color: inherit; list-style: none; }
+.events-ascent button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.events-ascent :focus-visible { outline: 2px solid var(--sanguine); outline-offset: 3px; }
+
+.ea-head { border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 88px); }
+.ea-eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--sanguine); font-weight: 700; display: flex; gap: 12px; align-items: center; }
+.ea-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.ea-title { font-stretch: 125%; font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: -.015em; font-size: clamp(44px, 9.4vw, 136px); margin: 18px 0 22px !important; }
+.ea-lede { font-family: var(--f-serif); font-style: italic; font-size: clamp(16px, 1.5vw, 20px); color: var(--ink-soft); max-width: 46ch; line-height: 1.5; }
+.ea-lede b { font-style: normal; font-weight: 600; color: var(--sanguine); }
+
+/* filter bar, as in the agenda */
+.ea-filters { margin-top: clamp(36px, 5vw, 64px) !important; display: flex; align-items: center; gap: 10px 8px; flex-wrap: wrap; padding: 10px 0; }
+.ea-filters-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin-right: 10px; font-weight: 600; }
+.ea-fbtn { font-size: 10px !important; letter-spacing: .18em; text-transform: uppercase; font-weight: 700 !important; padding: 9px 14px !important; border: 1px solid var(--line) !important; color: var(--ink-soft) !important; transition: .2s; }
+.ea-fbtn:hover { border-color: var(--sanguine) !important; color: var(--sanguine) !important; }
+.ea-fbtn[aria-pressed="true"] { background: var(--sepia) !important; border-color: var(--sepia) !important; color: var(--linen) !important; }
+.ea-count { margin-left: auto; font-family: var(--f-serif); font-style: italic; font-size: 14px; color: var(--ink-soft); }
+.ea-sub { margin-top: clamp(18px, 2.4vw, 30px) !important; display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.ea-sub h3 { font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(18px, 2.2vw, 26px); line-height: 1; }
+.ea-sub span { font-family: var(--f-serif); font-style: italic; font-size: 15px; color: var(--ink-soft); }
+
+/* the route: one node per event */
+.ea-list { position: relative; margin-top: clamp(20px, 3vw, 40px) !important; border-top: 1px solid var(--line); }
+.ea-list::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1.5px; background: linear-gradient(var(--sanguine), color-mix(in srgb, var(--sanguine) 30%, transparent)); }
+.ea-event { position: relative; display: grid; grid-template-columns: 30px 72px minmax(0, 1fr) auto; align-items: start; gap: 18px; padding: 28px 0; border-bottom: 1px solid var(--line); transition: background .3s; }
+.ea-event:hover { background: color-mix(in srgb, var(--sanguine) 4%, transparent); }
+.ea-node { margin-top: 10px; width: 13px; height: 13px; border-radius: 50%; background: var(--linen); border: 1.5px solid var(--sanguine); position: relative; z-index: 1; }
+.ea-event.is-flagship .ea-node { background: var(--sanguine); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sanguine) 16%, transparent); }
+.ea-n { font-stretch: 125%; font-weight: 900; font-size: clamp(20px, 2vw, 28px); color: var(--sanguine); line-height: 1.1; }
+.ea-body h4 { font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 2.8vw, 40px); line-height: .95; letter-spacing: -.01em; }
+.ea-body p { margin-top: 12px !important; font-family: var(--f-serif); font-size: 17px; line-height: 1.5; color: var(--ink-soft); max-width: 56ch; }
+.ea-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; padding-top: 6px; }
+.ea-chip { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; padding: 7px 11px 6px; border: 1px solid currentColor; white-space: nowrap; }
+.ea-chip[data-t="flagship"] { color: var(--linen); background: var(--sanguine); border-color: var(--sanguine); }
+.ea-chip[data-t="competition"] { color: var(--sanguine); background: color-mix(in srgb, var(--sanguine) 9%, transparent); border-color: color-mix(in srgb, var(--sanguine) 55%, transparent); }
+.ea-chip[data-t="summit"] { color: color-mix(in srgb, var(--camo) 62%, var(--pine)); border-color: var(--camo); background: color-mix(in srgb, var(--camo) 14%, transparent); }
+
+@media (max-width: 760px) {
+  .ea-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ea-filters-label, .ea-count { display: none; }
+  .ea-fbtn { flex: none; }
+  .ea-event { grid-template-columns: 26px 1fr; gap: 6px 12px; padding: 22px 0; }
+  .ea-n { grid-column: 2; font-size: 16px; }
+  .ea-body, .ea-tags { grid-column: 2; }
+  .ea-tags { justify-content: flex-start; padding-top: 10px; }
+  .ea-node { grid-row: 1; margin-top: 4px; }
+}

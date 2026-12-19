@@ -17,12 +17,12 @@ export const EVENT = {
 /* The home page's sections, in the order they appear */
 export const NAV = [
   { to: '/agenda', label: 'Agenda' },
-  { to: '/summit', label: 'Summit' },
+  { to: '/events', label: 'Events' },
   { to: '/speakers', label: 'Speakers' },
   { to: '/sponsors', label: 'Sponsors' },
   { to: '/tickets', label: 'Passes' },
-  { to: '/arcade', label: 'Games' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/arcade', label: 'Games' },
   { to: '/faq', label: 'FAQ' },
 ];
 
