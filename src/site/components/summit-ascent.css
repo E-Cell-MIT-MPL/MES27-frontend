@@ -1,0 +1,79 @@
+/* Summit section in the Ascent Route's visual language (see src/agenda/agenda.css) */
+.summit-ascent {
+  --sepia: #2D0000; --sanguine: #963232; --linen: #F5F0E1; --camo: #87875A; --pine: #1E230F;
+  --ink-soft: color-mix(in srgb, var(--sepia) 62%, var(--linen));
+  --line: color-mix(in srgb, var(--sepia) 14%, var(--linen));
+  --f-display: "Archivo", "MESX Archivo", "Arial Black", system-ui, sans-serif;
+  --f-serif: "Newsreader", "MESX Newsreader", Georgia, serif;
+  position: relative; overflow: clip;
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 56px) clamp(80px, 10vw, 140px);
+  background: var(--linen); color: var(--sepia); font-family: var(--f-display); line-height: normal;
+}
+/* the same blueprint dot grid as the agenda */
+.summit-ascent::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--sanguine) 22%, transparent) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, transparent 75%);
+          mask-image: linear-gradient(to bottom, transparent, #000 30%, transparent 75%);
+}
+.summit-ascent > * { position: relative; max-width: 1320px; margin-left: auto; margin-right: auto; }
+.summit-ascent :where(h2, h3, p, dl, dt, dd) { margin: 0; font: inherit; letter-spacing: normal; color: inherit; }
+
+.sa-head { border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 88px); }
+.sa-eyebrow { font-size: 11px !important; letter-spacing: .22em !important; text-transform: uppercase; color: var(--sanguine) !important; font-weight: 700 !important; display: flex; gap: 12px; align-items: center; }
+.sa-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.sa-title { font-stretch: 125% !important; font-weight: 900 !important; text-transform: uppercase; line-height: .88 !important; letter-spacing: -.015em !important; font-size: clamp(44px, 9.4vw, 136px) !important; margin: 18px 0 22px !important; }
+.sa-lede { font-family: var(--f-serif) !important; font-style: italic; font-size: clamp(16px, 1.5vw, 20px) !important; color: var(--ink-soft) !important; max-width: 46ch; line-height: 1.5 !important; }
+.sa-lede b { font-style: normal; font-weight: 600; color: var(--sanguine); }
+
+/* facts: an altimeter-style readout */
+.sa-facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(48px, 6vw, 80px) !important; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sa-fact { padding: 22px 20px 24px 0; display: flex; flex-direction: column-reverse; gap: 10px; }
+.sa-fact + .sa-fact { border-left: 1px solid var(--line); padding-left: 20px; }
+.sa-fact dt { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); }
+.sa-fact dd { font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 4.4vw, 64px); line-height: .9; letter-spacing: -.02em; color: var(--sanguine); font-variant-numeric: tabular-nums; }
+
+/* ten editions laid out like the route's nodes */
+.sa-editions { margin-top: clamp(40px, 5vw, 64px) !important; }
+.sa-line { position: relative; display: flex; justify-content: space-between; padding-top: 6px; }
+.sa-line::before { content: ""; position: absolute; left: 6px; right: 6px; top: 12px; height: 1px; background: linear-gradient(90deg, var(--line), var(--sanguine)); }
+.sa-line span { position: relative; display: grid; justify-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--ink-soft); }
+.sa-line i { width: 13px; height: 13px; border-radius: 50%; background: var(--linen); border: 1.5px solid var(--sanguine); }
+.sa-line .is-now { color: var(--sanguine); }
+.sa-line .is-now i { background: var(--sanguine); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sanguine) 18%, transparent); }
+.sa-note { margin-top: 18px !important; font-family: var(--f-serif) !important; font-style: italic; font-size: 15px !important; color: var(--ink-soft) !important; }
+.sa-note b { font-style: normal; font-weight: 600; color: var(--sanguine); }
+
+/* the three days */
+.sa-days { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 7vw, 96px) !important; border-top: 1px solid var(--line); }
+.sa-day { padding: 28px 28px 32px 0; }
+.sa-day + .sa-day { border-left: 1px solid var(--line); padding-left: 28px; }
+.sa-day-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px !important; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sanguine) !important; }
+.sa-chip { font-size: 9.5px; letter-spacing: .2em; padding: 7px 11px 6px; border: 1px solid color-mix(in srgb, var(--sanguine) 55%, transparent); color: var(--sanguine); white-space: nowrap; }
+.sa-day h3 { margin: 26px 0 12px !important; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 38px); line-height: .95; letter-spacing: -.01em; }
+.sa-day h3 em { font-style: normal; color: var(--sanguine); }
+.sa-day p:last-child { font-family: var(--f-serif); font-size: 17px; line-height: 1.5; color: var(--ink-soft); max-width: 32ch; }
+
+/* what you leave with */
+.sa-pillars { margin-top: clamp(56px, 7vw, 96px) !important; }
+.sa-sub { font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(18px, 2.2vw, 26px) !important; margin-bottom: 18px !important; }
+.sa-pillar { display: grid; grid-template-columns: 64px minmax(160px, 1fr) 2fr; align-items: baseline; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.sa-pillar:last-child { border-bottom: 1px solid var(--line); }
+.sa-pn { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--sanguine); }
+.sa-pillar h3 { font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(22px, 2.4vw, 32px); }
+.sa-pillar p { font-family: var(--f-serif); font-style: italic; font-size: 17px; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .sa-facts { grid-template-columns: repeat(2, 1fr); }
+  .sa-fact:nth-child(3) { border-left: 0; padding-left: 0; }
+  .sa-fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .sa-days { grid-template-columns: 1fr; }
+  .sa-day + .sa-day { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .sa-pillar { grid-template-columns: 48px 1fr; }
+  .sa-pillar p { grid-column: 2; }
+}
+@media (max-width: 520px) {
+  .sa-line span { font-size: 9px; letter-spacing: .06em; }
+  .sa-line i { width: 10px; height: 10px; }
+}

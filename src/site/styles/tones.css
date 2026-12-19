@@ -1,0 +1,76 @@
+/* =====================================================================
+   Section tones. Each section carries its own palette, so its text never
+   passes through a half-blended colour. Seams between sections do the change.
+   ===================================================================== */
+[data-tone] { background: var(--bg); color: var(--ink); }
+[data-tone="linen"] { --bg: #F5F0E1; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #E9DFC6; }
+[data-tone="parch"] { --bg: #E9DFC6; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #DCD0B0; }
+[data-tone="olive"] { --bg: #B4B387; --ink: #1E230F; --ink-2: rgba(30,35,15,.78); --line: rgba(30,35,15,.18); --accent: #963232; --soft: #A3A374; }
+[data-tone="red"]   { --bg: #963232; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #F2D6A2; --soft: #A94444; }
+[data-tone="sepia"] { --bg: #2D0000; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.78); --line: rgba(245,240,225,.18); --accent: #E0B36A; --soft: #431212; }
+[data-tone="umber"] { --bg: #513624; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #E0B36A; --soft: #634632; }
+[data-tone="pine"]  { --bg: #1E230F; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.78); --line: rgba(245,240,225,.18); --accent: #D9B26E; --soft: #2C331A; }
+
+/* nav: colours come from the section under it (useTones), faded rather than blended */
+.nav { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .3s; }
+.page-home .nav.is-scrolled, .nav.is-scrolled { color: var(--ink); }
+
+/* mosaic seams */
+.seam { position: relative; z-index: 1; line-height: 0; overflow: hidden; }
+.seam canvas { display: block; margin: 0 auto; }
+.footer { border-top: 0; padding-top: 56px; }
+/* where two sections share a colour, just the gold band between them */
+.seam-rule { padding: 4px 0; background: var(--pine); box-shadow: 0 2px 0 #00000040, 0 -2px 0 #00000040; }
+.seam-rule .meander { color: var(--gold); opacity: .9; }
+
+/* the arch at the foot of the site */
+.footer-arch { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 0 auto 64px; padding: 0 20px; text-decoration: none; color: var(--linen); }
+.footer-arch svg { width: min(400px, 82%); height: auto; overflow: visible; }
+.footer-arch .arch-line { stroke: var(--camo); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.footer-arch .arch-key { fill: var(--red); opacity: 0; }
+.arch-words { text-align: center; font: 700 clamp(12px, 1.5vw, 16px)/1.8 var(--f-head); letter-spacing: .14em; text-transform: uppercase; opacity: 0; }
+.footer-arch:focus-visible { outline: 2px solid var(--gold); outline-offset: 8px; }
+@media (prefers-reduced-motion: reduce) { .footer-arch .arch-line { stroke-dashoffset: 0; } .footer-arch .arch-key, .arch-words { opacity: 1; } }
+
+/* the Greek-key band along each seam */
+.seam-band { position: absolute; left: 0; right: 0; top: 50%; padding: 4px 0; background: var(--pine); pointer-events: none;
+  transform: translateY(-50%); box-shadow: 0 2px 0 #2d000040, 0 -2px 0 #2d000040; }
+.seam-band .meander { color: var(--gold); opacity: .9; }
+
+/* a decade: the ten editions as numerals */
+.rings { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 30px; }
+.rings span { display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 8px; border: 2px solid var(--line); border-radius: 999px; font: 900 15px/1 var(--f-head); color: var(--ink-2); }
+.rings span.is-now { border-color: var(--ink); background: var(--accent); color: var(--bg); box-shadow: 3px 3px 0 var(--ink); }
+.rings small { flex-basis: 100%; font: 700 12px/1 var(--f-pix); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+
+/* events */
+.events-chips { margin-bottom: 26px; justify-content: center; }
+/* flex rather than grid so a short last row sits in the middle */
+.events { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.events > .event { flex: 0 1 calc((100% - 40px) / 3); }
+.event { padding: 22px 22px 20px; transition: transform .25s var(--ease); }
+.event:hover { transform: translateY(-4px); }
+.event-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.event-n { font: 900 22px/1 var(--f-head); color: var(--accent); }
+.event-tags { font: 700 11px/1 var(--f-pix); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.event h3 { font-size: 23px; margin: 14px 0 8px; }
+.event p { color: var(--ink-2); margin: 0; font-size: 15px; }
+@media (max-width: 900px) { .events > .event { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .events > .event { flex-basis: 100%; } }
+#events .head { margin-left: auto; margin-right: auto; text-align: center; }
+#events .head .lead { margin-left: auto; margin-right: auto; }
+
+/* the oracle: FAQ inside the arched cabinet window */
+.cabinet.oracle { max-width: 640px; }
+.cabinet.oracle .cabinet-screen { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.cabinet.oracle .faq-n { flex: none; }
+.cabinet.oracle details { box-shadow: 3px 3px 0 var(--ink); }
+.cabinet.oracle summary { font-size: 16px; padding: 14px 16px; }
+.cabinet.oracle details p { padding: 0 16px 14px 62px; }
+
+/* pass perks */
+.perks { list-style: none; padding: 0; margin: 30px auto 0; max-width: 860px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 26px; }
+.perks li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.perks li::before { content: '✦'; color: var(--accent); }
+@media (max-width: 600px) { .perks { grid-template-columns: 1fr; } }
+

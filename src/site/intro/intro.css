@@ -1,0 +1,24 @@
+/* Intro overlay: the MES 01 → X opening film, then the landing page */
+@font-face { font-family: 'Newsreader'; src: url('../fonts/newsreader-italic.woff2') format('woff2'); font-weight: 300 600; font-style: italic; font-display: swap; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 300; overflow: hidden;
+  background: #160000; color: #F5F0E1;
+  transition: opacity 1s cubic-bezier(.22,.61,.12,1), visibility 0s linear 1s;
+}
+.intro-film, .intro-film .mes-opening { position: absolute; inset: 0; height: 100%; min-height: 0; }
+.intro-film .mes-opening { background: #160000 !important; }
+/* the film's replay control belongs to the in-page version only */
+.intro .mes-opening-replay { display: none; }
+
+.intro-skip {
+  position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 4vh, 40px); z-index: 2;
+  padding: 10px 0; background: none; border: 0; cursor: pointer;
+  font: 600 11px/1 'DM Sans', system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(224, 201, 138, .6); transition: color .3s;
+}
+.intro-skip:hover, .intro-skip:focus-visible { color: #FFE6B0; }
+
+/* leaving: the star swells a little as the landing page shows through */
+.intro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro.is-leaving .intro-film { transform: scale(1.06); transition: transform 1s cubic-bezier(.22,.61,.12,1); }

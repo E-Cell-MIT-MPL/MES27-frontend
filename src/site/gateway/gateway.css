@@ -1,0 +1,155 @@
+/* ==========================================================================
+   GATEWAY — the self-playing forum walk that opens into the site
+   Dusk palette: pine sky, linen marble, bronze, sanguine and camo details.
+   Engraved line work, so it keeps its own type and easing inside .gate.
+   ========================================================================== */
+.gate {
+  --sanguine: #963232;
+  --display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --roman: 'Cinzel', Georgia, serif;
+  --body: 'EB Garamond', Georgia, serif;
+  --dev: 'Noto Serif Devanagari', 'Nirmala UI', 'Mangal', serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+ position: fixed; inset: 0; z-index: 100; background: var(--pine); overflow: hidden; cursor: pointer; user-select: none; color: var(--linen); -webkit-user-select: none;
+  transition: opacity .9s cubic-bezier(.4, 0, .2, 1); }
+.gate.is-leaving { opacity: 0; pointer-events: none; }
+.gate-stage { position: absolute; inset: 0; }
+.gate-dusk { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 1; transition: opacity 1.6s ease;
+  background: radial-gradient(ellipse 80% 75% at 50% 45%, #10130a00 40%, #10130a99 100%); }
+.gate.is-walk .gate-dusk, .gate.is-leaving .gate-dusk { opacity: 0; }
+
+/* ---------- scene ---------- */
+.f-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.f-sky { fill: var(--pine); }
+.f-ground { fill: #262b14; }
+.f-floor { fill: none; stroke: #87875a40; stroke-width: 1; }
+.f-beam { fill: #e9e3d0; stroke: var(--sepia); stroke-width: 1.2; }
+
+.f-col-body { fill: url(#f-colgrad); stroke: var(--sepia); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.f-col-shade { fill: url(#f-hatch); }
+.f-col-ring { fill: url(#f-bronze); stroke: var(--sepia); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.f-col-flutes { fill: none; stroke: #2d000059; stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+
+/* the Curia */
+.f-wall { fill: #ece6d4; stroke: var(--sepia); stroke-width: 1.4; fill-rule: evenodd; }
+.f-ashlar { fill: none; stroke: #2d000033; stroke-width: 1; }
+.f-doorway { fill: var(--sepia); }
+.f-frame { fill: #ece6d4; stroke: var(--sepia); stroke-width: 1.4; fill-rule: evenodd; }
+.f-leaf { fill: url(#f-patina); stroke: var(--sepia); stroke-width: 1.4; }
+.f-handles { fill: url(#f-bronze); stroke: var(--sepia); stroke-width: .8; fill-rule: evenodd; }
+.f-frame-trim { fill: none; stroke: #c9a35a; stroke-width: 2; stroke-linejoin: round; }
+.f-leaf-detail { fill: none; stroke: var(--sepia); stroke-width: 1; stroke-opacity: .75; }
+.f-studs { fill: #c9a35a; stroke: #5a3d12; stroke-width: .6; }
+.f-podium, .f-entab, .f-pediment { fill: #ece6d4; stroke: var(--sepia); stroke-width: 1.4; }
+.f-stairs { fill: #ece6d4; stroke: var(--sepia); stroke-width: .9; }
+.f-wreath { fill: none; stroke: var(--camo); stroke-width: 1.6; stroke-linecap: round; }
+.f-frieze { font-family: var(--roman); font-weight: 700; letter-spacing: .3em; fill: var(--sepia); text-anchor: middle; }
+
+/* the bar and its irons */
+.f-bar { fill: #5a2a14; stroke: var(--sepia); stroke-width: 1.4; }
+.f-bar-irons { fill: var(--sepia); }
+
+/* light from inside */
+.f-doorway-light { opacity: 0; }
+.f-shaft { opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+.f-dust circle { fill: #fffaf0; opacity: .7; animation: mote 7s ease-in-out infinite; animation-delay: calc(var(--i) * -0.41s); cx: calc(5px + var(--i) * 5.2px); cy: 70px; }
+@keyframes mote { 0% { transform: translate(0, 20px); opacity: 0; } 30% { opacity: .8; } 100% { transform: translate(8px, -60px); opacity: 0; } }
+
+/* torches */
+.f-torch path, .f-torch circle { vector-effect: non-scaling-stroke; }
+.f-torch .t-glow { fill: url(#f-torchglow); animation: glow 2.6s ease-in-out infinite alternate; }
+.f-torch .t-bronze { fill: url(#f-bronze); stroke: var(--sepia); stroke-width: 1; stroke-linejoin: round; }
+.f-torch .t-line { fill: none; stroke: #5a3d12; stroke-width: .8; }
+.f-torch .t-flame-mid { fill: #e0904a; }
+.f-torch .t-embers circle { fill: #f5c27a; animation: ember 1.8s ease-out infinite; animation-delay: calc(var(--i) * -0.37s); }
+@keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc((var(--i) - 2) * 0.04px), -0.7px); opacity: 0; } }
+.f-torch .t-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .9s ease-in-out infinite alternate; }
+.f-torch .t-flame-outer { fill: var(--sanguine); }
+.f-torch .t-flame-inner { fill: #f5c27a; }
+@keyframes flicker { 0% { transform: scale(1, 1) skewX(0); } 40% { transform: scale(.94, 1.08) skewX(2deg); } 70% { transform: scale(1.04, .95) skewX(-2deg); } 100% { transform: scale(.97, 1.04) skewX(1deg); } }
+@keyframes glow { from { opacity: .75; } to { opacity: 1; } }
+
+/* guards, engraved */
+.f-guard path, .f-guard circle, .f-guard ellipse { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.f-guard .g-cloak { fill: url(#f-cloak); stroke: var(--sepia); stroke-width: 1; }
+.f-guard .g-skin { fill: #ece6d4; stroke: var(--sepia); stroke-width: .9; }
+.f-guard .g-tunic { fill: var(--sanguine); stroke: var(--sepia); stroke-width: 1; }
+.f-guard .g-fold, .f-guard .g-band, .f-guard .g-line { fill: none; stroke: var(--sepia); stroke-width: .7; stroke-opacity: .75; }
+.f-guard .g-sandal { fill: var(--sepia); }
+.f-guard .g-metal { fill: url(#f-bronze); stroke: var(--sepia); stroke-width: .9; }
+.f-guard .g-crest { fill: var(--sanguine); stroke: var(--sepia); stroke-width: .9; }
+.f-guard .g-shield { fill: url(#f-scutum); stroke: var(--sepia); stroke-width: 1.2; }
+.f-guard .g-shield-rim { fill: none; stroke: #d9b26e; stroke-width: 1.4; }
+.f-guard .g-wing { fill: #d9b26e; stroke: #8a6a2e; stroke-width: .5; }
+.f-guard .g-boss-ring { fill: none; stroke: #8a6a2e; stroke-width: .8; }
+.f-guard .g-emblem { fill: none; stroke: #d9b26e; stroke-width: 1.3; stroke-linejoin: miter; }
+.f-guard .g-boss { fill: url(#f-bronze); stroke: var(--sepia); stroke-width: .9; }
+.f-guard .g-shaft { fill: #5a2a14; stroke: var(--sepia); stroke-width: .6; }
+.f-guard .g-blade { fill: url(#f-bronze); stroke: var(--sepia); stroke-width: .9; }
+.f-guard .g-pteryx { fill: #7a2828; stroke: var(--sepia); stroke-width: .7; }
+.f-guard .g-pteryx-b { fill: var(--camo); }
+.f-guard .g-crest-gold { fill: none; stroke: #d9b26e; stroke-width: 2.4; stroke-linecap: round; }
+.f-guard .g-crest-dark { fill: none; stroke: #5a1a1a; stroke-width: 2; stroke-linecap: round; }
+.f-guard .g-strip { fill: var(--sepia); }
+.f-guard .g-eye { fill: var(--sepia); stroke: none; }
+.f-guard .g-iron { fill: #5d5d48; stroke: var(--sepia); stroke-width: .6; }
+.f-guard .g-skin.g-far { fill: #d6cfbb; }
+.f-guard .g-metal.g-far { fill: #a8873f; }
+.f-guard .g-sash { fill: var(--sanguine); stroke: var(--sepia); stroke-width: .7; }
+.f-guard .g-laurel { fill: none; stroke: #d9b26e; stroke-width: 1.4; }
+.f-guard .g-leaf { fill: none; stroke: #d9b26e; stroke-width: 2.2; }
+
+/* the moments: spears clash upright, the bar thuds down */
+.gate-stage.is-clash .f-scene { animation: clash .45s ease-out; }
+.gate-stage.is-thud .f-scene { animation: thud .55s ease-out; }
+@keyframes clash { 20% { transform: translateY(-2px); } 45% { transform: translateY(1px); } }
+@keyframes thud { 15% { transform: translate(2px, 5px); } 35% { transform: translate(-2px, -2px); } 55% { transform: translate(1px, 2px); } 75% { transform: translate(0, -1px); } }
+
+/* ---------- the landing: mosaic title and the invitation ---------- */
+.gate-door { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(900px, calc(100% - 32px));
+  display: grid; justify-items: center; gap: 14px; text-align: center; color: var(--linen);
+  transition: opacity .45s ease, transform .6s var(--ease); will-change: opacity, transform; }
+.gate-door::before { content: ''; position: absolute; inset: -22% -16%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, #1e230ff2 0%, #1e230fd9 46%, #1e230f00 74%); }
+.gate.is-walk .gate-door, .gate.is-leaving .gate-door { opacity: 0; transform: translate(-50%, -56%); pointer-events: none; }
+.gate-kicker { font: 600 clamp(12px, 1.1vw, 14px)/1.5 var(--roman); letter-spacing: .2em; text-transform: uppercase; color: #e6dcc0;
+  padding: 7px 16px 6px; background: #1e230fe6; border: 1px solid #87875a66; border-radius: 999px; }
+.gate-mosaic { width: min(820px, 88vw); aspect-ratio: 3.1 / 1; cursor: default; }
+.gate-mosaic canvas { display: block; margin: 0 auto; touch-action: pan-y; }
+.gate-line { font: italic 400 clamp(19px, 2.2vw, 26px)/1.35 var(--body); color: var(--linen); text-shadow: 0 0 14px #1e230f, 0 0 4px #1e230f; }
+.gate-enter { margin-top: 8px; min-height: 50px; padding: 0 30px; border: 1px solid #f5f0e166; border-radius: 999px; background: var(--sanguine); color: var(--linen);
+  font: 700 13px/1 var(--roman); letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+  transition: background-color .25s, transform .25s var(--ease); animation: gate-breathe 2.6s ease-in-out infinite; }
+.gate-enter:hover { background: #7a2828; transform: translateY(-2px); }
+.gate-enter:focus-visible { outline: 2px solid var(--camo); outline-offset: 4px; }
+@keyframes gate-breathe { 0%, 100% { box-shadow: 0 0 0 0 #96323266; } 50% { box-shadow: 0 0 0 12px #96323200; } }
+.gate-hint { font: 400 15px/1 var(--body); font-style: italic; color: #c9c7a4; text-shadow: 0 0 8px #1e230f; }
+.gate-skip { position: absolute; z-index: 2; right: clamp(16px, 4vw, 40px); bottom: clamp(16px, 4vh, 32px); font: 600 11px/1 var(--roman); letter-spacing: .2em; text-transform: uppercase; color: var(--camo); padding: 12px 6px; cursor: pointer; }
+.gate-skip:hover { color: var(--linen); }
+.gate.is-idle { cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 700px) { .gate-mosaic { aspect-ratio: 2.6 / 1; } .gate-door { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .gate-enter { animation: none; } }
+
+/* the threshold: the light from inside, warming toward the game's sky */
+.gate-flash { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, #fffaf0 0%, #f3ead3 50%, #e4d7b6 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .f-torch .t-flame, .f-torch .t-glow, .f-dust circle { animation: none; }
+}
+
+/* no scrolling the page underneath while the gateway plays */
+html.is-gated, html.is-gated body { overflow: hidden; }
+
+/* phones: once the bitmaps are baked, a single canvas draws the scene and the SVG steps aside */
+.f-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.gate-stage.is-canvas .f-canvas { display: block; }
+.gate-stage.is-canvas .f-scene { visibility: hidden; }
+.gate-stage.is-clash .f-canvas { animation: clash .45s ease-out; }
+.gate-stage.is-thud .f-canvas { animation: thud .55s ease-out; }
+
+/* phones: drop the effects that cost the most to paint every frame */
+.gate.is-lite .f-dust, .gate.is-lite .t-embers { display: none; }
+.gate.is-lite .f-shaft { mix-blend-mode: normal; }
+.gate.is-lite .gate-dusk { display: none; }

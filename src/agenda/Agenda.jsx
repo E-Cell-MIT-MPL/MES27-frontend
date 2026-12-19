@@ -60,7 +60,8 @@ const FILTERS = ['all', ...Object.keys(TYPES)];
 
 const fmtM = (value) => Math.round(value).toLocaleString('en-US');
 
-export default function Agenda() {
+// standalone: render the stand-in nav used by the preview page. The site has its own nav.
+export default function Agenda({ standalone = true, eyebrow = '04 · Agenda' }) {
   const [filter, setFilter] = useState('all');
   const [openSessions, setOpenSessions] = useState({});
   const [geometry, setGeometry] = useState(null);
@@ -331,7 +332,7 @@ export default function Agenda() {
 
   return (
     <>
-      <nav className="mock-nav">
+      {standalone && <nav className="mock-nav">
         <a className="mock-logo" href="#" aria-label="MES X 2027 home">
           <img src="/src/agenda/assets/mesx-logo.png" alt="MES X" />
         </a>
@@ -344,12 +345,12 @@ export default function Agenda() {
           <a href="#">Partners</a>
           <a href="#" className="reg">Register</a>
         </div>
-      </nav>
+      </nav>}
 
       <section className="agenda" id="agenda" aria-labelledby="ag-title">
         <header className="ag-head">
           <div>
-            <p className="eyebrow">04 · Agenda</p>
+            <p className="eyebrow">{eyebrow}</p>
             <h2 className="ag-title" id="ag-title">
               The Ascent<br />Route.
             </h2>
