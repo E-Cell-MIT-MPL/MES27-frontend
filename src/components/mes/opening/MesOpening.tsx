@@ -13,6 +13,8 @@ interface MesOpeningProps {
   editions: MesOpeningEdition[];
   /** Line shown under the star once the film has played. */
   tagline?: string;
+  /** Called each time the film finishes and the star is resting. */
+  onDone?: () => void;
 }
 
 /**
@@ -25,6 +27,7 @@ interface MesOpeningProps {
 export default function MesOpening({
   editions,
   tagline = "Everything that exists was once imagined.",
+  onDone,
 }: MesOpeningProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,6 +35,8 @@ export default function MesOpening({
   const [awake, setAwake] = useState(false);
   const [canReplay, setCanReplay] = useState(false);
   const [still, setStill] = useState(false);
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   useEffect(() => {
     const canvas = canvasRef.current,
@@ -40,6 +45,7 @@ export default function MesOpening({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStill(true);
       setAwake(true);
+      onDoneRef.current?.();
       return;
     }
     const film = createMesOpeningFilm(canvas, {
@@ -47,7 +53,10 @@ export default function MesOpening({
       xMotif: "/mes/opening/x-motif.webp",
       fontUrl: "/mes/opening/archivo.woff2",
       onAwake: () => setAwake(true),
-      onDone: () => setCanReplay(true),
+      onDone: () => {
+        setCanReplay(true);
+        onDoneRef.current?.();
+      },
     });
     filmRef.current = film;
     film.play();

@@ -8,11 +8,11 @@ import Reveal from '../components/Reveal.jsx';
 import { Icon } from '../components/Icons.jsx';
 import { DAYS, DECADE, EVENT, FAQS, PERKS, PILLARS } from '../data/content.js';
 // Sections built by the MES27 team (one folder each in src/)
-import MesOpening from '../../components/mes/opening/MesOpening';
-import { mesOpeningEditions } from '../../data/mesOpening';
 import Speakers from '../../speakers/Speakers.jsx';
 import Agenda from '../../agenda/Agenda.jsx';
 import Sponsors from '../../sponsors/Sponsors.jsx';
+// Program pillars from the MES X site (MESX_V1)
+import Pillars from '../pillars/Pillars.jsx';
 
 const DAY_ICONS = ['arch', 'mic', 'tent'];
 
@@ -36,13 +36,15 @@ export function PassCard() {
 export default function Home() {
   return (
     <>
-      {/* MES 01 → X opening film (team section) */}
-      <div className="opening-wrap" data-tone="sepia">
-        <MesOpening editions={mesOpeningEditions} />
-      </div>
-      <MosaicSeam from="sepia" to="linen" seed={2} />
+      {/* The MES 01 → X opening film now plays in the arrival intro (src/site/intro) */}
       <TowerGame />
       <Marquee items={['MES 2027', 'Edition X', 'NIRMAN', 'MIT Manipal', 'Passes soon', 'Build something']} />
+
+      {/* ---------- Build · Learn · Connect · Launch (from MES X) ---------- */}
+      <div className="team-section" data-tone="sepia">
+        <Pillars />
+      </div>
+      <MosaicSeam from="sepia" to="linen" seed={2} />
 
       {/* ---------- the summit ---------- */}
       <section id="summit" className="section" data-tone="linen">
