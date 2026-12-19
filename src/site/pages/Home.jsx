@@ -33,7 +33,7 @@ export function PassCard() {
 /*
  * Home page, top to bottom (the arrival intro plays over it first, see src/site/intro):
  *   tower-game landing · pillars · agenda · events · speakers · sponsors · passes ·
- *   gallery · games · FAQ · (fade) · (footer, in App)
+ *   gallery · games · FAQ · (footer, in App)
  */
 export default function Home() {
   return (
@@ -108,8 +108,7 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-      {/* the FAQ's light green fades smoothly into the footer's pine */}
-      <div className="tone-fade" aria-hidden="true" />
+      <MosaicSeam from="olive" to="pine" seed={5} />
       <NirmanSecret />
     </>
   );

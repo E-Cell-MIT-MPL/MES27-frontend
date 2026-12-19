@@ -27,7 +27,7 @@ On arrival an intro plays over the page (`src/site/intro`): the MES 01 → X ope
 | 7 | Passes | `src/site/pages/Home.jsx` |
 | 8 | Gallery, "Picture the possibility" | `GallerySection` in `src/site/components/Experience.jsx` |
 | 9 | Games (arcade) | `src/site/game/Arcade.jsx`, `ArcadeSection` in `src/site/components/Experience.jsx` |
-| 10 | FAQ, fading from light green into the footer's pine | `src/site/pages/Home.jsx` |
+| 10 | FAQ | `src/site/pages/Home.jsx` |
 | 11 | Footer | `src/footer` |
 
 Not used any more (safe to delete): `src/site/intro/originFilm.js`, `src/site/intro/wordmark-light.webp`, `src/site/components/SummitAscent.jsx`, `src/site/components/summit-ascent.css`, `src/site/components/Events.jsx`.
