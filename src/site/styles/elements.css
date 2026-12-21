@@ -1,0 +1,154 @@
+/* =====================================================================
+   MES X element system, applied to the site
+   ---------------------------------------------------------------------
+   The shared elements (buttons, links, tags, filters, cards, nav, FAQ,
+   pass card, facts) follow one set of rules on every section ground:
+   - one primary button per view; it is sanguine on light grounds and gold on dark
+   - states change by lightness and shape, not hue alone
+   - 2px corners on controls and tags, 6px on cards and fields
+   - every control at least 44px tall, a 2px focus ring outside a 2px gap
+   - three type faces: Archivo (display, numerals), DM Sans (everything you
+     read or press), Newsreader italic (the sentence under a title)
+   Loaded last, after flow.css.
+   ===================================================================== */
+
+:root {
+  --f-head: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --f-logo: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --el-label: 700 12px/1 'DM Sans', system-ui, sans-serif;
+  --el-ring: var(--ink, #2D0000);
+}
+
+/* ---------- focus: one ring for every control ---------- */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[data-tone="sepia"] :focus-visible, [data-tone="grove"] :focus-visible, [data-tone="pine"] :focus-visible,
+[data-tone="sanguine"] :focus-visible, [data-tone="camo"] :focus-visible, .landing :focus-visible { outline-color: #E2D2A6; }
+
+/* ---------- display type: Archivo, wide and heavy ---------- */
+h1, h2, h3 { font-family: var(--f-head); font-stretch: 125%; letter-spacing: -.01em; }
+.section .head h2 { font-size: clamp(40px, 6vw, 72px); line-height: .95; font-weight: 900; }
+
+/* ---------- buttons ---------- */
+.btn, .nirman-footer .btn {
+  min-height: 44px; padding: 0 24px; gap: 8px; border: 2px solid transparent; border-radius: 2px; box-shadow: none;
+  font: var(--el-label); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  transition: background-color .15s, color .15s, border-color .15s, transform .15s;
+}
+.btn:hover, .nirman-footer .btn:hover { transform: none; box-shadow: none; }
+.btn:active, .nirman-footer .btn:active { transform: translateY(1px); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .18); }
+.btn-red, .nirman-footer .btn-red { background: #963232; color: #F5F0E1; border-color: #963232; }
+.btn-red:hover, .nirman-footer .btn-red:hover { background: #7E2B2B; border-color: #7E2B2B; }
+.btn-paper { background: transparent; color: var(--ink); border-color: currentColor; }
+.btn-paper:hover { background: rgba(150, 50, 50, .08); }
+.btn-big { min-height: 56px; padding: 0 32px; font-size: 14px; }
+/* on dark grounds the primary action turns gold with sepia text */
+[data-tone="sepia"] .btn-red, [data-tone="grove"] .btn-red, [data-tone="pine"] .btn-red, .nirman-footer .btn-red {
+  background: #D6C28E; border-color: #D6C28E; color: #2D0000;
+}
+[data-tone="sepia"] .btn-red:hover, [data-tone="grove"] .btn-red:hover, [data-tone="pine"] .btn-red:hover, .nirman-footer .btn-red:hover {
+  background: #E2D2A6; border-color: #E2D2A6;
+}
+/* the pass card keeps its red button: the card is linen whatever the ground */
+#tickets .ticket .btn-red { background: #963232; border-color: #963232; color: #F5F0E1; }
+#tickets .ticket .btn-red:hover { background: #7E2B2B; border-color: #7E2B2B; }
+
+/* landing: one gold primary, one outline secondary, both 56px */
+.landing-btn { min-height: 56px; padding: 0 28px; border-radius: 2px; border-width: 2px; letter-spacing: .12em; transition: background-color .15s, color .15s, border-color .15s, transform .15s; }
+.landing-btn:hover { transform: none; background: rgba(214, 194, 142, .14); border-color: #F5F0E1; }
+.landing-btn:active { transform: translateY(1px); }
+.landing-btn.is-solid { box-shadow: none; }
+.landing-btn.is-solid:active { box-shadow: inset 0 3px 0 rgba(0, 0, 0, .18); }
+
+/* nav pass button: red on light grounds, gold on dark, linen over the red pass section */
+.nav-cta { min-height: 44px; padding: 0 16px; font-size: 12px; }
+.nav-cta b { font: 700 10px/1 'DM Sans', sans-serif; letter-spacing: .1em; padding: 4px 6px; border-radius: 2px; }
+.nav[data-dark="true"] .nav-cta { background: #D6C28E; border-color: #D6C28E; color: #2D0000; }
+.nav[data-dark="true"] .nav-cta b { background: #2D0000; color: #D6C28E; }
+.nav[data-dark="true"] .nav-cta:hover { background: #E2D2A6; border-color: #E2D2A6; }
+.nav[data-on="sanguine"] .nav-cta { background: #F5F0E1; border-color: #F5F0E1; color: #963232; }
+.nav[data-on="sanguine"] .nav-cta b { background: #963232; color: #F5F0E1; }
+
+/* ---------- nav links: an underline marks where you are ---------- */
+.nav-links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 0; background: none;
+  font: var(--el-label); letter-spacing: .12em; border-bottom: 2px solid transparent; }
+.nav-links a:hover { background: none; border-bottom-color: var(--ink-2); }
+.nav-links a.is-active { background: none; color: var(--accent); border-bottom-color: var(--accent); }
+.burger { border-radius: 2px; box-shadow: none; }
+.drawer a { font: 800 30px/1.2 var(--f-head); font-stretch: 125%; }
+
+/* ---------- pills and kickers ---------- */
+.pill { border-radius: 2px; font: var(--el-label); letter-spacing: .12em; padding: 7px 12px; border-width: 1.5px; }
+
+/* ---------- tags: five kinds, told apart by fill, border and mark ---------- */
+.agenda .chip, .events-ascent .ev-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: 2px;
+  font: 700 11px/1 'DM Sans', sans-serif; letter-spacing: .12em; border: 1.5px solid currentColor; background: transparent; color: var(--sepia);
+}
+.agenda .chip::before, .events-ascent .ev-chip::before { content: ''; flex: none; width: 7px; height: 7px; background: currentColor; }
+.agenda .chip[data-t="ceremony"] { background: var(--sepia); border-color: var(--sepia); color: var(--linen); }
+.agenda .chip[data-t="ceremony"]::before { transform: rotate(45deg); }
+.agenda .chip[data-t="talk"]::before, .events-ascent .ev-chip[data-t="summit"]::before { border-radius: 50%; }
+.agenda .chip[data-t="workshop"] { color: var(--sepia); }
+.agenda .chip[data-t="competition"], .events-ascent .ev-chip[data-t="competition"] { background: var(--sanguine); border-color: var(--sanguine); color: #F5F0E1; }
+.agenda .chip[data-t="competition"]::before, .events-ascent .ev-chip[data-t="competition"]::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.agenda .chip[data-t="networking"] { color: var(--sepia); border-color: var(--sepia); border-style: dashed; background: transparent; }
+.agenda .chip[data-t="networking"]::before { width: 9px; height: 3px; }
+.events-ascent .ev-chip[data-t="summit"] { color: var(--sepia); border-color: var(--sepia); }
+.events-ascent .ev-chip[data-t="flagship"]::before { transform: rotate(45deg); }
+/* tags on the flagship (grove) plates */
+.events-ascent .is-flagship .ev-chip { color: #F5F0E1; border-color: rgba(245, 240, 225, .7); background: transparent; }
+.events-ascent .is-flagship .ev-chip[data-t="flagship"] { background: #D6C28E; border-color: #D6C28E; color: #1E230F; }
+.events-ascent .is-flagship .ev-chip[data-t="competition"] { background: #963232; border-color: #963232; color: #F5F0E1; }
+
+/* ---------- filter bars: the active choice fills dark and carries an accent underline ---------- */
+.agenda .fbtn, .events-ascent .ev-fbtn {
+  min-height: 44px; padding: 0 16px !important; border-radius: 2px;
+  font: 700 12px/1 'DM Sans', sans-serif !important; letter-spacing: .12em;
+}
+.agenda .fbtn:hover { border-color: var(--sepia); color: var(--sepia); background: rgba(30, 35, 15, .08); }
+.events-ascent .ev-fbtn:hover { color: var(--sepia) !important; background: rgba(30, 35, 15, .08); }
+.agenda .fbtn[aria-pressed="true"], .events-ascent .ev-fbtn[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--sanguine); }
+.events-ascent .ev-filters { border-width: 1.5px; border-radius: 2px; }
+
+/* ---------- cards ---------- */
+.events-ascent .ev-plate { border-radius: 6px; }
+.events-ascent .ev-plate:hover { transform: translateY(-3px); }
+.unified-arcade .cart { border-radius: 6px; min-height: 64px; }
+.unified-photo-grid button { border-radius: 6px; }
+.unified-photo-grid .unified-art-index { border-radius: 2px; font: var(--el-label); letter-spacing: .1em; padding: 6px 8px; }
+
+/* ---------- FAQ: flat answer cards, numeral discs ---------- */
+#faq .faq details, .cabinet.oracle details { border: 1px solid rgba(45, 0, 0, .16); border-radius: 6px; box-shadow: none; transform: none; }
+#faq .faq details[open], .cabinet.oracle details[open] { border-color: #7A5C56; transform: none; box-shadow: none; }
+.faq summary, .cabinet.oracle summary { min-height: 56px; font: 700 16px/1.3 'DM Sans', sans-serif; }
+.faq-n, #faq .faq-n { width: 32px; height: 32px; border-radius: 999px; background: transparent; color: #963232; border: 1.5px solid #7A5C56;
+  font: 900 11px/1 'Archivo', sans-serif; font-stretch: 125%; }
+.faq summary i { font: 400 24px/1 'DM Sans', sans-serif; }
+.cabinet-plaque b { font-family: 'Archivo', sans-serif; font-stretch: 125%; text-shadow: none; letter-spacing: .02em; }
+.cabinet-plaque span { font: 700 11px/1 'DM Sans', sans-serif; letter-spacing: .12em; }
+
+/* ---------- pass card: the one hard stone shadow on the page ---------- */
+#tickets .ticket { border-radius: 6px; border-width: 2px; box-shadow: 4px 4px 0 #2D0000; }
+#tickets .ticket-stub { background: #E6DECA; border-left: 2px dashed #7A5C56; }
+#tickets .ticket-name { font: 800 30px/1.05 var(--f-head); font-stretch: 125%; }
+#tickets .ticket-meta { font: 500 13px/1.4 'DM Sans', sans-serif; color: #5E3B36; opacity: 1; }
+#tickets .ticket-stub span { font: 500 13px/1.4 'DM Sans', sans-serif; color: #5E3B36; opacity: 1; }
+#tickets .pill-dark { border-radius: 2px; }
+#tickets .perks li { font-size: 16px; }
+
+/* ---------- facts and small labels: nothing under 12px ---------- */
+.landing-facts dt { font-size: 11px; letter-spacing: .12em; color: rgba(245, 240, 225, .72); }
+.landing-editions span { border-radius: 2px; }
+
+/* ---------- footer ---------- */
+.nirman-footer .footer-logo { font-family: var(--f-head); font-stretch: 125%; text-shadow: none; }
+.nirman-footer .footer-h, .nirman-footer .footer-tag, .nirman-footer .footer-bottom a { font: 700 12px/1.2 'DM Sans', sans-serif !important; letter-spacing: .12em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .landing-btn, .events-ascent .ev-plate, .nav-links a { transition: none !important; }
+}
+
+/* the footer declares its own faces: bring it onto the same three */
+.nirman-footer { --f-head: 'Archivo', 'Arial Black', system-ui, sans-serif; --f-logo: 'Archivo', 'Arial Black', system-ui, sans-serif; }
+.nirman-footer .footer-grid nav a { font: 600 15px/1.6 'DM Sans', sans-serif; }
+.nirman-footer .arch-words { font: 700 13px/1.8 'DM Sans', sans-serif; letter-spacing: .14em; }
