@@ -4,7 +4,7 @@
 @font-face { font-family: 'MESX Newsreader'; src: url('../fonts/newsreader-italic.woff2') format('woff2'); font-weight: 300 600; font-style: italic; font-display: swap; }
 
 .mesx-pillars {
-  --sepia: #2D0000; --terra: #BD6845; --linen: #F5F0E1; --gold: #E0C98A; --gold-hot: #FFE6B0;
+  --sepia: #2D0000; --terra: #D6C28E; --linen: #F5F0E1; --gold: #D6C28E; --gold-hot: #F5F0E1;
   --linen-dim: rgba(245, 240, 225, .66); --rule: rgba(245, 240, 225, .18);
   --display: 'MESX Archivo', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'MESX Newsreader', Georgia, 'Times New Roman', serif;

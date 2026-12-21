@@ -11,11 +11,8 @@ export default function Footer({ linkFor = (path) => path.startsWith('#') ? path
       <div className="wrap footer-grid">
         <div className="footer-about">
           <div className="footer-brand">
-            <img className="footer-badge" src={EVENT.badge} alt="MES X 2027, 10th edition" width="96" height="96" loading="lazy" />
-            <div>
-              <p className="footer-logo">NIRMAN</p>
-              <p className="footer-tag">MES X · Edition 10 · 2027</p>
-            </div>
+            <img className="footer-mesx" src={EVENT.logo} alt="MES X 2027" width="747" height="218" loading="lazy" />
+            <p className="footer-tag">Manipal Entrepreneurship Summit 2027 · Theme NIRMAN</p>
           </div>
           <p>The 10th {EVENT.long}, organised by {EVENT.by}. Three days of building, pitching and meeting the people who back new ideas.</p>
           <a className="btn btn-red" href={linkFor(EVENT.passUrl)}>Get your pass ↗</a>

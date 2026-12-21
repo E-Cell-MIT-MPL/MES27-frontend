@@ -10,7 +10,7 @@
 
 :root {
   --bg: #F5F0E1; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #E9DFC6;
-  --sepia: #2D0000; --red: #963232; --linen: #F5F0E1; --camo: #87875A; --pine: #1E230F; --gold: #D9B26E;
+  --sepia: #2D0000; --red: #963232; --linen: #F5F0E1; --camo: #87875A; --pine: #1E230F; --gold: #D6C28E;
   --f-logo: 'Cinzel Decorative', 'Cinzel', serif;
   --f-head: 'Cinzel', 'Times New Roman', serif;
   --f-pix: 'Silkscreen', ui-monospace, monospace;
@@ -222,7 +222,7 @@ p { margin: 0 0 12px; }
 .gauge { position: relative; display: block; width: 100%; padding: 14px 12px 12px; border: var(--bw) solid var(--sepia); border-radius: 16px; background: #fff9ec; touch-action: manipulation; user-select: none; overflow: hidden; }
 .gauge svg { width: 100%; }
 .g-track { fill: none; stroke: #E6DCC2; stroke-width: 26; }
-.g-good { fill: none; stroke: #D9B26E; stroke-width: 26; }
+.g-good { fill: none; stroke: #D6C28E; stroke-width: 26; }
 .g-gold { fill: none; stroke: var(--red); stroke-width: 26; }
 .g-tick { stroke: rgba(45,0,0,.35); stroke-width: 2; }
 .g-needle { stroke: var(--sepia); stroke-width: 6; stroke-linecap: round; }
@@ -480,7 +480,7 @@ p { margin: 0 0 12px; }
 }
 .tile-front { transform: rotateY(180deg); background: #fff9ec; }
 .tile-front svg { width: 62%; height: 62%; }
-.tile.is-done .tile-front { background: #F2D6A2; box-shadow: inset 0 0 0 3px var(--gold); }
+.tile.is-done .tile-front { background: #E0D7C0; box-shadow: inset 0 0 0 3px var(--gold); }
 
 /* numeral rush */
 .rush { display: flex; flex-direction: column; gap: 12px; }
@@ -500,7 +500,7 @@ p { margin: 0 0 12px; }
 @keyframes flash { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
 .rush-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .rush-opt { min-height: 60px; padding: 8px; border: var(--bw) solid var(--sepia); border-radius: 12px; background: var(--linen); box-shadow: 3px 3px 0 var(--sepia); font: 900 clamp(16px, 2vw, 21px)/1.1 var(--f-head); letter-spacing: .04em; word-break: break-all; transition: transform .1s, box-shadow .1s, background .15s; }
-.rush-opt:hover { background: #F2D6A2; }
+.rush-opt:hover { background: #E0D7C0; }
 .rush-opt:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--sepia); }
 .rush-start { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0; text-align: center; }
 .rush-result { font-size: 15px; margin: 0; }

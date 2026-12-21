@@ -7,8 +7,8 @@ import { getBest, saveBest } from '../lib/best.js';
    Fewer seconds = better. */
 
 const SYMBOLS = [
-  { id: 'arch', c: '#963232' }, { id: 'column', c: '#55613A' }, { id: 'laurel', c: '#87875A' }, { id: 'coin', c: '#B8853F' },
-  { id: 'helmet', c: '#2D0000' }, { id: 'amphora', c: '#B8553F' }, { id: 'shield', c: '#1E230F' }, { id: 'torch', c: '#C47A2C' },
+  { id: 'arch', c: '#963232' }, { id: 'column', c: '#5A6236' }, { id: 'laurel', c: '#87875A' }, { id: 'coin', c: '#A68F57' },
+  { id: 'helmet', c: '#2D0000' }, { id: 'amphora', c: '#B45A5A' }, { id: 'shield', c: '#1E230F' }, { id: 'torch', c: '#D6C28E' },
 ];
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const deal = () => shuffle([...SYMBOLS, ...SYMBOLS]).map((s, i) => ({ ...s, key: i }));

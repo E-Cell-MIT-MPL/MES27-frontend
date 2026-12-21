@@ -27,7 +27,7 @@
 /* ---------- Games: readable cards on the pine section ---------- */
 .unified-arcade .arcade-head { align-items: end; }
 .unified-arcade .arcade-head p { max-width: 380px; font-size: 18px; line-height: 1.55; color: rgba(245, 240, 225, .82); }
-.unified-arcade .unified-kicker { color: #D9B26E; font-size: 12px; }
+.unified-arcade .unified-kicker { color: #D6C28E; font-size: 12px; }
 .unified-arcade .ludi { grid-template-columns: minmax(280px, 380px) 1fr; gap: clamp(24px, 4vw, 56px); }
 .unified-arcade .carts { gap: 10px; }
 .unified-arcade .cart {
@@ -36,10 +36,10 @@
   box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
 }
 .unified-arcade .cart:hover { transform: translateX(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, .25); background: #fffaf0; }
-.unified-arcade .cart.is-on { background: #963232; color: #F5F0E1; border-color: #963232; transform: translateX(8px); box-shadow: -4px 0 0 #D9B26E; }
+.unified-arcade .cart.is-on { background: #963232; color: #F5F0E1; border-color: #963232; transform: translateX(8px); box-shadow: -4px 0 0 #D6C28E; }
 .unified-arcade .cart-n { font: 800 13px/1 'DM Sans', sans-serif; opacity: .55; }
 .unified-arcade .cart-icon { color: #963232; }
-.unified-arcade .cart.is-on .cart-icon { color: #F2D6A2; }
+.unified-arcade .cart.is-on .cart-icon { color: #D6C28E; }
 .unified-arcade .cart-text b { font: 800 17px/1.2 'DM Sans', sans-serif; letter-spacing: -.01em; }
 .unified-arcade .cart-text small { display: block; margin-top: 3px; font: 400 13.5px/1.35 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; opacity: .78; }
 .unified-arcade .cart-best { font: 700 11px/1 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 7px 9px; border-radius: 999px; background: #2D0000; color: #F5F0E1; }
@@ -51,9 +51,39 @@
   /* phones and tablets: the game cards become a swipeable strip above the cabinet */
   .unified-arcade .ludi { grid-template-columns: 1fr; }
   .unified-arcade .cart { width: 280px; grid-template-columns: 22px 36px 1fr auto; }
-  .unified-arcade .cart.is-on { transform: none; box-shadow: inset 0 -4px 0 #D9B26E; }
+  .unified-arcade .cart.is-on { transform: none; box-shadow: inset 0 -4px 0 #D6C28E; }
   .unified-arcade .arcade-head p { font-size: 17px; }
 }
 .unified-arcade .arcade-hint { display: none; margin: -6px 0 12px; font-size: 13px; color: rgba(245, 240, 225, .7); }
 @media (max-width: 900px) { .unified-arcade .arcade-hint { display: block; } }
 
+
+/* ---------- the Tower of NIRMAN inside the games cabinet ---------- */
+.hero-embed { position: relative; color: #2D0000; }
+.hero-embed .stage { padding: 0; background: none; border: 0; border-radius: 10px; box-shadow: none; }
+.hero-embed .stage::before, .hero-embed .stage-plaque { display: none; }
+.hero-embed .stage-screen { margin-top: 0; height: clamp(400px, 58vh, 540px); border-width: 0; border-radius: 10px; }
+.hero-embed.is-play .tap-pill, .hero-embed.is-over .tap-pill { opacity: 0; }
+.hero-embed.is-play .hud { opacity: 1; }
+.cabinet-screen:has(.hero-embed) { padding: 8px; min-height: 0; }
+
+
+/* ---------- the formal MES X logo ---------- */
+.logo { transform: none; }
+.mesx-logo { display: block; height: auto; }
+.nav .logo .mesx-logo img { height: 34px; width: auto; }
+.nav .mesx-auto .mesx-on-light { display: block; }
+.nav .mesx-auto .mesx-on-dark { display: none; }
+.nav[data-dark="true"] .mesx-auto .mesx-on-light { display: none; }
+.nav[data-dark="true"] .mesx-auto .mesx-on-dark { display: block; }
+.ticket-logo { width: 150px; margin: 0 0 14px; }
+.passbar-id { display: flex; flex-direction: column; gap: 4px; }
+.passbar-logo { width: 92px; }
+.passbar-id small { font-size: 12px; opacity: .75; }
+@media (max-width: 680px) { .nav .logo .mesx-logo img { height: 28px; } }
+
+/* the nav always takes its text colour from the section under it (the landing is dark now) */
+.page-home .nav, .nav { color: var(--ink); }
+
+/* the nav's backdrop blur makes it the drawer's containing block, so give the drawer its own height */
+.drawer { bottom: auto; height: calc(100vh - 68px); height: calc(100svh - 68px); overflow-y: auto; }

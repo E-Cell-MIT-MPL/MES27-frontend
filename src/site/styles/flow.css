@@ -1,0 +1,243 @@
+/* =====================================================================
+   MES X · home page colour flow
+   ---------------------------------------------------------------------
+   Built only from the five official colours (Sepia #2D0000, Sanguine
+   #963232, Linen #F5F0E1, Camo #87875A, Pine #1E230F) and lighter or
+   darker shades of them.
+
+   What the flow is built on
+   1. One dominant family, few accents. Linen and the greens carry most
+      of the page; red is kept for three moments only (arrival, the pass,
+      play). Strong reds tire the eye when they dominate.
+   2. Neighbours differ clearly in lightness. Two-colour harmony studies
+      find that a lightness step of less than ~15 CIELAB L* between
+      neighbouring colours reads as muddy, so every pair of adjacent
+      sections below is at least 19 L* apart.
+   3. Neighbours share a hue family, or change hue with a big lightness
+      step. Red never sits beside green at a similar lightness, where
+      complementary colours vibrate.
+   4. Full-strength Sanguine is the single loudest surface (Passes).
+      Elsewhere it shrinks to buttons and small labels, and decorative
+      glows use tints instead of the pure hue.
+   5. Text: body text at least 4.5:1, large type and controls at least
+      3:1 (WCAG 2.x AA), checked on the surface each colour actually
+      sits on.
+
+   Section by section (L* = CIELAB lightness)
+   Landing    Sepia 700   #4A1414  L* 16  dark, arrival (matches the film)
+   Marquee    Grove       #2C3318         strip that hands over to light
+   Speakers   Linen 100   #EFE9D8  L* 92  light, calm showcase
+   Programme  Sage        #B5B496  L* 73  mid-light reading surface (agenda + events)
+   Pillars    Grove       #2C3318  L* 20  dark, the manifesto
+   Sponsors   Linen 100   #EFE9D8  L* 92  light, logos on neutral
+   Passes     Sanguine    #963232  L* 36  the loudest surface: the one call to action
+   Gallery    Parchment   #E6DECA  L* 89  light, so the photos lead
+   Games      Sepia 700   #4A1414  L* 16  dark, play
+   FAQ        Camo 650    #63633F  L* 46  mid, quiet
+   Footer     Pine        #1E230F  L* 13  dark close
+   ===================================================================== */
+
+:root {
+  --flow-linen: #EFE9D8;
+  --flow-parch: #E6DECA;
+  --flow-sage: #B5B496;
+  --flow-sage-hi: #C4C3A8;
+  --flow-grove: #2C3318;
+  --flow-pine: #1E230F;
+  --flow-camo: #63633F;
+  --flow-sepia: #4A1414;
+  --flow-sepia-deep: #2D0000;
+  --flow-sanguine: #963232;
+  --flow-sanguine-dk: #6E2424;   /* small red text on light or mid surfaces */
+  --flow-gold: #D6C28E;          /* a deeper linen: highlights on dark surfaces */
+  --flow-gold-hi: #E2D2A6;
+  --gold: var(--flow-gold);
+  --bg: var(--flow-linen);
+}
+body { background: var(--flow-linen); }
+
+/* ---------------------------------------------------------------------
+   Navigation, drawer, bottom pass bar
+   --------------------------------------------------------------------- */
+/* over the sanguine pass section the red button would vanish: show it in linen */
+.nav[data-on="sanguine"] .nav-cta { background: #F5F0E1; color: #963232; border-color: #2D0000; }
+.nav[data-on="sanguine"] .nav-cta b { background: #963232; color: #F5F0E1; }
+.nav-links a.is-active { background: var(--ink); color: var(--bg); }
+.nav :focus-visible { outline-color: var(--accent); }
+.drawer { background: var(--flow-grove); color: #F5F0E1; border-top-color: #1E230F; }
+.drawer a { border-bottom-color: rgba(245, 240, 225, .22); }
+.drawer a:hover, .drawer a:focus-visible { color: var(--flow-gold); }
+@media (max-width: 680px) {
+  .passbar { background: #F5F0E1; color: #2D0000; border-color: #2D0000; box-shadow: 4px 4px 0 #2D0000; }
+}
+
+/* ---------------------------------------------------------------------
+   Landing (Sepia): the arrival, one gold call to action
+   --------------------------------------------------------------------- */
+.landing {
+  background:
+    radial-gradient(42% 52% at 70% 46%, rgba(214, 194, 142, .14), transparent 70%),
+    radial-gradient(80% 70% at 70% 46%, rgba(150, 50, 50, .32), transparent 75%),
+    linear-gradient(180deg, #421111 0%, #4A1414 100%);
+}
+.landing-star i {
+  background: #F5F0E1;
+  box-shadow: 0 0 18px 8px rgba(214, 194, 142, .5), 0 0 140px 70px rgba(214, 194, 142, .12);
+  animation-name: flow-breathe;
+}
+@keyframes flow-breathe {
+  50% { transform: scale(1.35); box-shadow: 0 0 26px 12px rgba(214, 194, 142, .58), 0 0 180px 90px rgba(214, 194, 142, .16); }
+}
+/* the primary button is the brightest thing on the dark landing (10.8:1) */
+.landing-btn.is-solid { background: var(--flow-gold); border-color: var(--flow-gold); color: #2D0000; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.landing-btn.is-solid:hover { background: var(--flow-gold-hi); border-color: var(--flow-gold-hi); }
+.landing-btn:focus-visible { outline: 2px solid var(--flow-gold); outline-offset: 3px; }
+
+/* marquee: a grove strip, so the arrival hands over to light without red on red */
+.marquee { background: var(--flow-grove); color: #F5F0E1; border-bottom-color: #1E230F; box-shadow: 0 6px 0 #1E230F; }
+.marquee i { color: var(--flow-gold); }
+
+/* ---------------------------------------------------------------------
+   Speakers (Linen): calm, warm portrait tiles
+   --------------------------------------------------------------------- */
+.team-section .speaker-section { background: var(--flow-linen); color: #2D0000; }
+.team-section .speaker-kicker { color: var(--flow-sanguine); }
+.team-section .speaker-heading p,
+.team-section .speaker p { color: rgba(45, 0, 0, .74); }
+.team-section .speaker-frame { border-color: #2D0000; background: linear-gradient(145deg, #7E2B2B, #2D0000); box-shadow: 6px 6px 0 rgba(45, 0, 0, .12); }
+.team-section .speaker:hover .speaker-frame { box-shadow: 8px 10px 0 rgba(150, 50, 50, .22); }
+.team-section .speaker-initials { color: #F5F0E1; }
+
+/* ---------------------------------------------------------------------
+   Programme (Sage): agenda and events as one green reading module.
+   Pine text, a darker sanguine for small red labels (5.1:1 on sage).
+   --------------------------------------------------------------------- */
+.team-section .agenda {
+  --linen: var(--flow-sage); --sepia: #1E230F; --sanguine: var(--flow-sanguine-dk);
+  --ink-soft: #3C402A; --line: rgba(30, 35, 15, .2);   /* 5.1:1 on sage for the small labels */
+  background: var(--flow-sage); color: #1E230F;
+}
+.team-section .agenda .fbtn[aria-pressed="true"] { background: #1E230F; border-color: #1E230F; color: #F5F0E1; }
+.team-section .events-ascent {
+  --linen: var(--flow-sage); --sepia: #1E230F; --sanguine: var(--flow-sanguine-dk);
+  --ink-soft: #3C402A; --line: rgba(30, 35, 15, .2);
+  background: var(--flow-sage); color: #1E230F;
+}
+.events-ascent .ev-filters { background: var(--flow-sage-hi); }
+.events-ascent .ev-fbtn[aria-pressed="true"] { background: #1E230F; color: #F5F0E1 !important; }
+.events-ascent .ev-plate { background: #E4E3CF; }
+.events-ascent .ev-plate:hover { border-color: rgba(30, 35, 15, .5); box-shadow: 0 10px 24px rgba(30, 35, 15, .14); }
+/* flagships: grove plates with gold numerals, previewing the pillars that follow */
+.events-ascent .ev-plate.is-flagship { background: var(--flow-grove); border-color: var(--flow-grove); color: #F5F0E1; }
+.events-ascent .ev-plate.is-flagship:hover { border-color: var(--flow-gold); box-shadow: 0 12px 28px rgba(30, 35, 15, .3); }
+.events-ascent .is-flagship .ev-n { color: var(--flow-gold); }
+.events-ascent .is-flagship .ev-chip { color: #F5F0E1; border-color: rgba(245, 240, 225, .45); }
+.events-ascent .is-flagship .ev-chip[data-t="flagship"] { background: var(--flow-gold); color: #1E230F; border-color: var(--flow-gold); }
+.events-ascent .is-flagship p { color: rgba(245, 240, 225, .86); }
+.events-ascent .ev-ridge path { stroke: rgba(214, 194, 142, .55); }
+.events-ascent .ev-chip[data-t="summit"] { color: #1E230F; border-color: rgba(30, 35, 15, .45); }
+
+/* ---------------------------------------------------------------------
+   Pillars (Grove): the manifesto on dark green, gold orbit, no red glow
+   --------------------------------------------------------------------- */
+.team-section .mesx-pillars {
+  --sepia: var(--flow-grove); --terra: var(--flow-gold); --gold: var(--flow-gold); --gold-hot: #F5F0E1;
+  --linen-dim: rgba(245, 240, 225, .72); --rule: rgba(214, 194, 142, .22);
+  background: var(--flow-grove);
+}
+.team-section .mesx-pillars__stage {
+  background: radial-gradient(60% 60% at 30% 60%, rgba(135, 135, 90, .32), transparent 70%), var(--flow-grove);
+}
+.team-section .mesx-orbit__ring { stroke: rgba(214, 194, 142, .38); }
+.team-section .mesx-orbit__ring--inner { stroke: rgba(214, 194, 142, .24); }
+.team-section .mesx-orbit__peak-fill { fill: rgba(135, 135, 90, .38); }
+.team-section .mesx-pillar-tab__dot { box-shadow: 0 0 0 4px rgba(214, 194, 142, .14), 0 0 18px var(--flow-gold); }
+
+/* ---------------------------------------------------------------------
+   Sponsors (Linen): logos on neutral; the photo reveal under a pine scrim
+   --------------------------------------------------------------------- */
+.team-section .mes-sponsors { --paper: var(--flow-linen); --ink: #2D0000; --red: #963232; --pine: var(--flow-grove); --gold: var(--flow-gold); background: var(--flow-linen); }
+.team-section .mes-sponsors .mes-introduction { color: rgba(45, 0, 0, .72); }
+.team-section .scroll-expand__frame { background: var(--flow-grove); }
+.team-section .scroll-expand__scrim {
+  background:
+    linear-gradient(90deg, rgb(30 35 15 / 94%), rgb(30 35 15 / 70%) 38%, transparent 62%),
+    linear-gradient(0deg, rgb(30 35 15 / 55%), transparent 50%);
+}
+@media (max-width: 760px) {
+  .team-section .scroll-expand__scrim { background: linear-gradient(0deg, #1E230F 0%, rgb(30 35 15 / 92%) 56%, rgb(30 35 15 / 20%)); }
+}
+.team-section .mes-directory ul, .team-section .mes-directory li { border-color: rgba(214, 194, 142, .28); }
+
+/* ---------------------------------------------------------------------
+   Passes (Sanguine): the loudest surface on the page, for the one action
+   --------------------------------------------------------------------- */
+#tickets[data-tone="sanguine"] h2 { color: #F5F0E1; }
+#tickets[data-tone="sanguine"] .pill-light { color: #F5F0E1; }
+#tickets .ticket { background: #F5F0E1; color: #2D0000; border-color: #2D0000; box-shadow: 10px 10px 0 #4A1414; }
+#tickets .ticket-stub { border-left-color: rgba(45, 0, 0, .3); }
+#tickets .ticket .btn-red { background: #963232; color: #F5F0E1; }
+#tickets .perks li { border-bottom-color: rgba(245, 240, 225, .28); }
+#tickets .perks li::before { color: var(--flow-gold); }
+#tickets .pass-pending { color: rgba(245, 240, 225, .88); }
+
+/* ---------------------------------------------------------------------
+   Gallery (Parchment): light and quiet, the photos carry the colour
+   --------------------------------------------------------------------- */
+.unified-gallery { background: var(--flow-parch); color: #2D0000; }
+.unified-gallery .unified-kicker { color: #963232; }
+.unified-gallery .unified-section-head h2 em { color: #963232; }
+.unified-gallery .unified-section-head p { color: rgba(45, 0, 0, .74); }
+.unified-photo-grid button { background: #D6CCB2; outline-offset: 3px; }
+.unified-photo-grid button:focus-visible { outline: 3px solid #963232; }
+.unified-photo-grid .unified-art-index { background: #2D0000; color: #F5F0E1; }
+.unified-lightbox { background: rgba(45, 0, 0, .94); }
+.unified-lightbox .unified-art { background-color: #2D0000; border-color: rgba(214, 194, 142, .4); }
+
+/* ---------------------------------------------------------------------
+   Games (Sepia): play on warm dark, linen cards, gold-framed cabinet
+   --------------------------------------------------------------------- */
+.unified-arcade { background: var(--flow-sepia); color: #F5F0E1; }
+.unified-arcade .unified-kicker { color: var(--flow-gold); opacity: 1; }
+.unified-arcade .unified-section-head h2 em { color: var(--flow-gold); }
+.unified-arcade .arcade-head p, .unified-arcade .arcade-hint { color: rgba(245, 240, 225, .8); }
+.unified-arcade .cart { background: #F5F0E1; color: #2D0000; border-color: rgba(245, 240, 225, .9); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.unified-arcade .cart:hover { background: #FBF7EC; }
+.unified-arcade .cart:focus-visible { outline: 3px solid var(--flow-gold); outline-offset: 2px; }
+.unified-arcade .cart.is-on { background: #963232; color: #F5F0E1; border-color: #963232; box-shadow: -4px 0 0 var(--flow-gold); }
+.unified-arcade .cart-icon { color: #963232; }
+.unified-arcade .cart.is-on .cart-icon { color: var(--flow-gold); }
+.unified-arcade .cart-best { background: #2D0000; color: #F5F0E1; }
+.unified-arcade .cart.is-on .cart-best { background: #F5F0E1; color: #963232; }
+.unified-arcade .cart-link { border-color: rgba(45, 0, 0, .35); }
+.unified-arcade .cabinet { background: #2D0000; border-color: #2D0000; box-shadow: 0 0 0 2px rgba(214, 194, 142, .35), 10px 10px 0 rgba(0, 0, 0, .28); }
+@media (max-width: 900px) {
+  .unified-arcade .cart.is-on { box-shadow: inset 0 -4px 0 var(--flow-gold); }
+}
+
+/* ---------------------------------------------------------------------
+   FAQ (Camo 650): mid and quiet, pine cabinet, linen answer cards
+   --------------------------------------------------------------------- */
+#faq[data-tone="camo"] h2 { color: #F5F0E1; }
+#faq[data-tone="camo"] .lead { color: rgba(245, 240, 225, .86); }
+#faq[data-tone="camo"] .lead a { color: #F5F0E1; text-decoration-color: var(--flow-gold); text-underline-offset: 3px; }
+#faq[data-tone="camo"] .lead a:hover { color: var(--flow-gold-hi); }
+#faq .cabinet { background: var(--flow-pine); border-color: var(--flow-pine); box-shadow: 10px 10px 0 rgba(30, 35, 15, .4); }
+#faq .cabinet-screen.faq { background: #EFE9D8; border-color: var(--flow-gold); }
+#faq .faq details { background: #F5F0E1; border-color: #2D0000; }
+#faq .faq details[open] { background: #FBF7EC; }
+#faq .faq summary:focus-visible { outline: 3px solid #963232; outline-offset: 2px; }
+#faq .faq summary i { color: #963232; }
+#faq .faq-n { background: #2D0000; color: #F5F0E1; }
+
+/* ---------------------------------------------------------------------
+   Footer (Pine) and the seams
+   --------------------------------------------------------------------- */
+.nirman-footer { --pine: var(--flow-pine); --gold: var(--flow-gold); --camo: #87875A; }
+.nirman-footer.footer { background: var(--flow-pine); }
+.seam-band, .seam-rule { background: var(--flow-pine); }
+.seam-band .meander, .seam-rule .meander { color: var(--flow-gold); }
+@media (max-width: 820px) {
+  /* the floating altitude pill is pine on phones: sage label reads 7.6:1 */
+  .team-section .agenda .alt-lab { color: var(--flow-sage); }
+}

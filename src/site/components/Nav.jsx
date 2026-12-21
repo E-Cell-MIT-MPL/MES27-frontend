@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { EVENT, NAV } from '../data/content.js';
+import MesxLogo from '../brand/MesxLogo.jsx';
 
 /* Sticky top bar. The pass button is always one tap away. */
 export default function Nav({ route }) {
@@ -20,8 +21,8 @@ export default function Nav({ route }) {
 
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <a className="logo" href="#/" aria-label="MES 2027 home">
-        <span className="logo-mark">MES</span><span className="logo-yr">’27</span>
+      <a className="logo" href="#/" aria-label="MES X 2027 home">
+        <MesxLogo on="auto" alt="" />
       </a>
       <nav className="nav-links" aria-label="Main">
         {NAV.map((l) => (

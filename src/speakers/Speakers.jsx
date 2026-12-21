@@ -6,7 +6,7 @@ export default function Speakers() {
     <section className="speaker-section" aria-labelledby="speaker-title">
       <div className="speaker-wrap">
         <header className="speaker-heading">
-          <span className="speaker-kicker">III · Senatus</span>
+          <span className="speaker-kicker">I · Senatus</span>
           <h2 id="speaker-title">New voices are<br />on the way.</h2>
 <p>
   Meet speakers from our last edition while we get ready to announce the MES 2027 line-up.

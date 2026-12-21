@@ -15,8 +15,8 @@ const BASE = 3;           // starting slab size
 const RANGE = 7;          // how far a slab travels from the centre
 const PERFECT = 0.14;     // tolerance for a perfect drop
 
-// palette ramp: linen → camo → pine → sanguine → gold → linen (cycled)
-const RAMP = ['#F5F0E1', '#DCD3A8', '#A9A877', '#87875A', '#55613A', '#963232', '#B8553F', '#D9A35E', '#EFE2BF'].map((h) => new THREE.Color(h));
+// palette ramp, shades of the five official colours: linen → sage → camo → grove → sanguine → linen gold (cycled)
+const RAMP = ['#F5F0E1', '#D6D5BC', '#B5B496', '#87875A', '#5A6236', '#963232', '#B45A5A', '#D6C28E', '#ECE3C8'].map((h) => new THREE.Color(h));
 const LINEN = new THREE.Color('#F5F0E1');
 const SEPIA = new THREE.Color('#2D0000');
 function ramp(t, out = new THREE.Color()) {

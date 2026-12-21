@@ -5,14 +5,22 @@ import { useEffect } from 'react';
    caught half-way between two palettes. The change from one section to the next happens
    in a mosaic seam between them. All tones are the five NIRMAN colours or blends of them. */
 export const TONES = {
-  linen: { bg: '#F5F0E1', ink: '#2D0000', accent: '#963232', soft: '#E9DFC6' },
-  parch: { bg: '#E9DFC6', ink: '#2D0000', accent: '#963232', soft: '#DCD0B0' },
-  olive: { bg: '#B4B387', ink: '#1E230F', accent: '#963232', soft: '#A3A374' },
-  red: { bg: '#963232', ink: '#F5F0E1', accent: '#F2D6A2', soft: '#A94444' },
-  sepia: { bg: '#2D0000', ink: '#F5F0E1', accent: '#E0B36A', soft: '#431212' },
-  pine: { bg: '#1E230F', ink: '#F5F0E1', accent: '#D9B26E', soft: '#2C331A' },
-  // umber: sepia warmed with camo, a bridge between the dark reds and the pine footer
-  umber: { bg: '#513624', ink: '#F5F0E1', accent: '#E0B36A', soft: '#634632' },
+  // Home page colour flow (see styles/flow.css for the reasoning). Shades of the five official colours.
+  sepia: { bg: '#4A1414', ink: '#F5F0E1', accent: '#D6C28E', soft: '#5C1F1F' },    // landing, games
+  linen: { bg: '#EFE9D8', ink: '#2D0000', accent: '#963232', soft: '#E6DECA' },    // speakers, sponsors
+  sage: { bg: '#B5B496', ink: '#1E230F', accent: '#6E2424', soft: '#C4C3A8' },     // agenda + events
+  grove: { bg: '#2C3318', ink: '#F5F0E1', accent: '#D6C28E', soft: '#3A4222' },    // pillars
+  sanguine: { bg: '#963232', ink: '#F5F0E1', accent: '#D6C28E', soft: '#A33B3B' }, // passes
+  parch: { bg: '#E6DECA', ink: '#2D0000', accent: '#963232', soft: '#DDD3BB' },    // gallery
+  camo: { bg: '#63633F', ink: '#F5F0E1', accent: '#D6C28E', soft: '#707049' },     // faq
+  pine: { bg: '#1E230F', ink: '#F5F0E1', accent: '#D6C28E', soft: '#2C3318' },     // footer
+  // used on the About / Team / Pass pages
+  red: { bg: '#6E2424', ink: '#F5F0E1', accent: '#D6C28E', soft: '#7E2B2B' },
+  olive: { bg: '#C9C8AB', ink: '#1E230F', accent: '#963232', soft: '#BDBC9C' },
+  wine: { bg: '#5C1F1F', ink: '#F5F0E1', accent: '#D6C28E', soft: '#6A2626' },
+  moss: { bg: '#535337', ink: '#F5F0E1', accent: '#D6C28E', soft: '#606040' },
+  sand: { bg: '#EAE3D0', ink: '#2D0000', accent: '#963232', soft: '#E0D7C0' },
+  umber: { bg: '#4A1414', ink: '#F5F0E1', accent: '#D6C28E', soft: '#5C1F1F' },
 };
 
 const rgba = (h, a) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',')},${a})`;
@@ -43,6 +51,8 @@ export function useTones(routeKey) {
       s.setProperty('--line', rgba(t.ink, 0.16));
       s.setProperty('--accent', t.accent);
       s.setProperty('--soft', t.soft);
+      nav.dataset.dark = t.ink === '#F5F0E1' ? 'true' : 'false';
+      nav.dataset.on = name; // lets the nav restyle its pass button over the sanguine section
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.bg);
     };
     const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
