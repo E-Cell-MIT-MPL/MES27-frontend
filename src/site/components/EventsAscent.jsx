@@ -28,7 +28,7 @@ export default function EventsAscent() {
     <section id="events" className="events-ascent" aria-labelledby="ev-title">
       <header className="ev-head">
         <div>
-          <p className="ev-eyebrow">II · Events</p>
+          <p className="ev-eyebrow">III · Events</p>
           <h2 className="ev-title" id="ev-title">The work of building.</h2>
           <p className="ev-lede">Pitches, case battles, a policy table and a fair full of prototypes. The 2027 line-up and dates are being <b>confirmed</b>.</p>
         </div>

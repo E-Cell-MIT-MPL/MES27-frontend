@@ -7,7 +7,7 @@ export const EVENT = {
   name: 'MES 2027',
   long: 'Manipal Entrepreneurship Summit',
   by: 'E-Cell MIT Manipal',
-  passUrl: '#/pass',
+  passUrl: '#/tickets',
   address: 'MIT Manipal, Karnataka',
   mail: 'mes.support@manipal.edu',
   dates: 'Dates to be announced',

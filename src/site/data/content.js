@@ -8,7 +8,7 @@ export const EVENT = {
   theme: 'NIRMAN',
   tagline: 'Every great city began with a single stone. Come lay yours.',
   passPrice: 'Details soon',
-  passUrl: '#/pass',
+  passUrl: '#/tickets',
   venue: 'MIT Manipal campus',
   address: 'MIT Manipal, Karnataka',
   mail: 'mes.support@manipal.edu',

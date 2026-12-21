@@ -25,7 +25,7 @@ export function PassCard() {
         <p className="ticket-meta">{EVENT.venue} · {EVENT.dates}</p>
       </div>
       <div className="ticket-stub">
-        <a className="btn btn-red btn-big" href={EVENT.passUrl} >Pass details ↗</a>
+        <a className="btn btn-red btn-big" href="#/pass" >Pass details ↗</a>
         <span>2027 pass details will be announced here</span>
       </div>
     </div>
@@ -51,7 +51,7 @@ export default function Home() {
       <MosaicSeam from="linen" to="sage" seed={3} />
       {/* ---------- the ascent route, then the events along it ---------- */}
       <div className="team-section is-programme" data-tone="sage">
-        <Agenda standalone={false} eyebrow="I · Agenda" />
+        <Agenda standalone={false} eyebrow="II · Agenda" />
         <EventsAscent />
       </div>
 

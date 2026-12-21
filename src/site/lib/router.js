@@ -15,8 +15,17 @@ export function useRoute() {
   const [route, setRoute] = useState(parse);
   useEffect(() => {
     const on = () => setRoute(parse());
+    // a link to the section you already visited (same hash) fires no hashchange: scroll to it anyway
+    const again = (e) => {
+      const a = e.target.closest?.('a[href^="#/"]');
+      if (!a || a.getAttribute('href') !== window.location.hash) return;
+      const { page, section } = parse();
+      const el = page === 'home' && section && document.getElementById(section);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    };
     window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    document.addEventListener('click', again);
+    return () => { window.removeEventListener('hashchange', on); document.removeEventListener('click', again); };
   }, []);
   return route;
 }
