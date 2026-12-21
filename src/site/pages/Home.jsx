@@ -1,4 +1,5 @@
-import TowerGame from '../game/TowerGame.jsx';
+import Landing from '../landing/Landing.jsx';
+import MesxLogo from '../brand/MesxLogo.jsx';
 import { ArcadeSection, GallerySection, NirmanSecret } from '../components/Experience.jsx';
 import EventsAscent from '../components/EventsAscent.jsx';
 import Marquee from '../components/Marquee.jsx';
@@ -10,11 +11,14 @@ import { EVENT, FAQS, PERKS } from '../data/content.js';
 import Speakers from '../../speakers/Speakers.jsx';
 import Agenda from '../../agenda/Agenda.jsx';
 import Sponsors from '../../sponsors/Sponsors.jsx';
+// Program pillars from the MES X site (MESX_V1)
+import Pillars from '../pillars/Pillars.jsx';
 
 export function PassCard() {
   return (
     <div className="ticket">
       <div className="ticket-main">
+        <MesxLogo className="ticket-logo" />
         <span className="pill pill-dark">Delegate pass</span>
         <p className="ticket-price">{EVENT.passPrice}</p>
         <p className="ticket-name">{EVENT.name} · NIRMAN</p>
@@ -30,36 +34,42 @@ export function PassCard() {
 
 /*
  * Home page, top to bottom (the arrival intro plays over it first, see src/site/intro):
- *   tower-game landing · agenda · events · speakers · sponsors · passes ·
- *   gallery · games · FAQ · (footer, in App)
+ *   landing · speakers · agenda · events · pillars · sponsors · passes ·
+ *   gallery · games (with the tower) · FAQ · (footer, in App)
  */
 export default function Home() {
   return (
     <>
-      <TowerGame />
+      <Landing />
       <Marquee items={['MES 2027', 'Edition X', 'NIRMAN', 'MIT Manipal', 'Passes soon', 'Build something']} />
 
+      {/* ---------- speakers (team section) ---------- */}
+      <div id="speakers" className="team-section" data-tone="linen">
+        <Speakers />
+      </div>
+
+      <MosaicSeam from="linen" to="sage" seed={3} />
       {/* ---------- the ascent route, then the events along it ---------- */}
-      <div className="team-section" data-tone="linen">
+      <div className="team-section is-programme" data-tone="sage">
         <Agenda standalone={false} eyebrow="I · Agenda" />
         <EventsAscent />
       </div>
 
-      <MosaicSeam from="linen" to="red" seed={6} />
-      {/* ---------- speakers (team section) ---------- */}
-      <div id="speakers" className="team-section" data-tone="red">
-        <Speakers />
+      <MosaicSeam from="sage" to="grove" seed={2} />
+      {/* ---------- Build · Learn · Connect · Launch (from MES X) ---------- */}
+      <div className="team-section" data-tone="grove">
+        <Pillars />
       </div>
 
-      <MosaicSeam from="red" to="linen" seed={3} />
+      <MosaicSeam from="grove" to="linen" seed={6} />
       {/* ---------- sponsors (team section) ---------- */}
       <div className="team-section" data-tone="linen">
         <Sponsors />
       </div>
 
-      <MosaicSeam from="linen" to="sepia" seed={4} />
+      <MosaicSeam from="linen" to="sanguine" seed={4} />
       {/* ---------- passes ---------- */}
-      <section id="tickets" className="section" data-tone="sepia">
+      <section id="tickets" className="section" data-tone="sanguine">
         <div className="wrap">
           <Reveal className="head center">
             <span className="pill pill-light">IV · Tessera</span>
@@ -73,17 +83,17 @@ export default function Home() {
         </div>
       </section>
 
-      <MosaicSeam from="sepia" to="linen" seed={7} />
+      <MosaicSeam from="sanguine" to="parch" seed={7} />
       <GallerySection />
-      <MosaicSeam from="linen" to="pine" seed={9} />
+      <MosaicSeam from="parch" to="sepia" seed={9} />
       <ArcadeSection />
-      <MosaicSeam from="pine" to="olive" seed={8} />
+      <MosaicSeam from="sepia" to="camo" seed={8} />
 
       {/* ---------- faq, in the arched window ---------- */}
-      <section id="faq" className="section" data-tone="olive">
+      <section id="faq" className="section" data-tone="camo">
         <div className="wrap faq-wrap">
           <Reveal className="head">
-            <span className="pill">V · Oraculum</span>
+            <span className="pill pill-light">V · Oraculum</span>
             <h2>Quick answers.</h2>
             <p className="lead">Ask the oracle. Anything else, write to <a href={`mailto:${EVENT.mail}`}>{EVENT.mail}</a>.</p>
           </Reveal>
@@ -100,7 +110,7 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-      <MosaicSeam from="olive" to="pine" seed={5} />
+      <MosaicSeam from="camo" to="pine" seed={5} />
       <NirmanSecret />
     </>
   );

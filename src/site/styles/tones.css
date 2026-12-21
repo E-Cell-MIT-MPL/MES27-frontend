@@ -3,13 +3,23 @@
    passes through a half-blended colour. Seams between sections do the change.
    ===================================================================== */
 [data-tone] { background: var(--bg); color: var(--ink); }
-[data-tone="linen"] { --bg: #F5F0E1; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #E9DFC6; }
-[data-tone="parch"] { --bg: #E9DFC6; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #DCD0B0; }
-[data-tone="olive"] { --bg: #B4B387; --ink: #1E230F; --ink-2: rgba(30,35,15,.78); --line: rgba(30,35,15,.18); --accent: #963232; --soft: #A3A374; }
-[data-tone="red"]   { --bg: #963232; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #F2D6A2; --soft: #A94444; }
-[data-tone="sepia"] { --bg: #2D0000; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.78); --line: rgba(245,240,225,.18); --accent: #E0B36A; --soft: #431212; }
-[data-tone="umber"] { --bg: #513624; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #E0B36A; --soft: #634632; }
-[data-tone="pine"]  { --bg: #1E230F; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.78); --line: rgba(245,240,225,.18); --accent: #D9B26E; --soft: #2C331A; }
+[data-tone="sand"]  { --bg: #E3D9C3; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.18); --accent: #963232; --soft: #CBB891; }
+[data-tone="moss"]  { --bg: #535337; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #D6C28E; --soft: #606040; }
+[data-tone="wine"]  { --bg: #5C1F1F; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #D6C28E; --soft: #6A2626; }
+[data-tone="camo"] { --bg: #63633F; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.86); --line: rgba(245,240,225,.24); --accent: #D6C28E; --soft: #707049; }
+[data-tone="linen"] { --bg: #EFE9D8; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #E6DECA; }
+[data-tone="parch"] { --bg: #E6DECA; --ink: #2D0000; --ink-2: rgba(45,0,0,.75); --line: rgba(45,0,0,.16); --accent: #963232; --soft: #DDD3BB; }
+[data-tone="olive"] { --bg: #C9C8AB; --ink: #1E230F; --ink-2: rgba(30,35,15,.8); --line: rgba(30,35,15,.2); --accent: #963232; --soft: #BDBC9C; }
+[data-tone="red"]   { --bg: #6E2424; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #D6C28E; --soft: #7E2B2B; }
+[data-tone="sepia"] { --bg: #4A1414; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #D6C28E; --soft: #5C1F1F; }
+[data-tone="umber"] { --bg: #4A1414; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #E0B36A; --soft: #634632; }
+[data-tone="pine"] { --bg: #1E230F; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #D6C28E; --soft: #2C3318; }
+
+[data-tone="sage"] { --bg: #B5B496; --ink: #1E230F; --ink-2: rgba(30,35,15,.82); --line: rgba(30,35,15,.2); --accent: #6E2424; --soft: #C4C3A8; }
+
+[data-tone="grove"] { --bg: #2C3318; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.8); --line: rgba(245,240,225,.2); --accent: #D6C28E; --soft: #3A4222; }
+
+[data-tone="sanguine"] { --bg: #963232; --ink: #F5F0E1; --ink-2: rgba(245,240,225,.88); --line: rgba(245,240,225,.28); --accent: #D6C28E; --soft: #A33B3B; }
 
 /* nav: colours come from the section under it (useTones), faded rather than blended */
 .nav { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .3s; }

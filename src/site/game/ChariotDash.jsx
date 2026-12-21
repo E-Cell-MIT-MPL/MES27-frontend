@@ -8,10 +8,10 @@ import { getBest, saveBest } from '../lib/best.js';
 
 const H = 520;
 const WALL = 30;
-const SAND = '#E8D5A8';
+const SAND = '#E6DECA';
 const SEPIA = '#2D0000';
 const RED = '#963232';
-const GOLD = '#E0B860';
+const GOLD = '#D6C28E';
 const LINEN = '#F5F0E1';
 
 function roundRect(x, X, Y, w, h, r) {
@@ -21,10 +21,10 @@ function roundRect(x, X, Y, w, h, r) {
 function drawChariot(x, cx, cy, body, plume, t) {
   // horses
   const bob = Math.sin(t * 18) * 1.5;
-  x.fillStyle = '#6b4423';
+  x.fillStyle = '#5C1F1F';
   roundRect(x, cx - 15, cy - 46 + bob, 11, 26, 5);
   roundRect(x, cx + 4, cy - 46 - bob, 11, 26, 5);
-  x.fillStyle = '#4a2c14';
+  x.fillStyle = '#2D0000';
   roundRect(x, cx - 14, cy - 52 + bob, 9, 10, 4);
   roundRect(x, cx + 5, cy - 52 - bob, 9, 10, 4);
   // reins
@@ -39,21 +39,21 @@ function drawChariot(x, cx, cy, body, plume, t) {
   x.beginPath(); x.moveTo(cx - 16, cy + 10); x.lineTo(cx - 16, cy - 10); x.quadraticCurveTo(cx, cy - 24, cx + 16, cy - 10); x.lineTo(cx + 16, cy + 10); x.closePath(); x.fill();
   x.strokeStyle = SEPIA; x.lineWidth = 2; x.stroke();
   // driver
-  x.fillStyle = '#e6c3a0';
+  x.fillStyle = '#ECE3C8';
   x.beginPath(); x.arc(cx, cy - 2, 6, 0, Math.PI * 2); x.fill();
   x.fillStyle = plume;
   x.beginPath(); x.ellipse(cx, cy - 2, 2.5, 7, 0, 0, Math.PI * 2); x.fill();
 }
 
 function drawRock(x, cx, cy) {
-  x.fillStyle = '#8f826b';
+  x.fillStyle = '#87875A';
   x.beginPath(); x.moveTo(cx - 18, cy + 10); x.lineTo(cx - 14, cy - 10); x.lineTo(cx, cy - 16); x.lineTo(cx + 16, cy - 8); x.lineTo(cx + 18, cy + 10); x.closePath(); x.fill();
   x.strokeStyle = SEPIA; x.lineWidth = 2; x.stroke();
-  x.fillStyle = '#b3a588'; x.beginPath(); x.moveTo(cx - 10, cy - 8); x.lineTo(cx, cy - 13); x.lineTo(cx + 8, cy - 6); x.closePath(); x.fill();
+  x.fillStyle = '#B5B496'; x.beginPath(); x.moveTo(cx - 10, cy - 8); x.lineTo(cx, cy - 13); x.lineTo(cx + 8, cy - 6); x.closePath(); x.fill();
 }
 
 function drawAmphora(x, cx, cy) {
-  x.fillStyle = '#B8553F';
+  x.fillStyle = '#B45A5A';
   x.beginPath(); x.ellipse(cx, cy + 2, 12, 16, 0, 0, Math.PI * 2); x.fill();
   x.strokeStyle = SEPIA; x.lineWidth = 2; x.stroke();
   x.fillRect(cx - 4, cy - 20, 8, 8);
@@ -105,7 +105,7 @@ export default function ChariotDash({ onEnd }) {
 
     // spina walls with columns
     [0, w - WALL].forEach((wx) => {
-      x.fillStyle = '#b3a588'; x.fillRect(wx, 0, WALL, H);
+      x.fillStyle = '#B5B496'; x.fillRect(wx, 0, WALL, H);
       x.fillStyle = SEPIA; x.fillRect(wx === 0 ? WALL - 3 : wx, 0, 3, H);
       for (let y = (s.dist * 1) % 90 - 90; y < H; y += 90) {
         x.fillStyle = LINEN; roundRect(x, wx + 7, y, WALL - 14, 34, 3);
@@ -118,7 +118,7 @@ export default function ChariotDash({ onEnd }) {
       const cx = lx(o.lane);
       if (o.type === 'rock') drawRock(x, cx, o.y);
       else if (o.type === 'amphora') drawAmphora(x, cx, o.y);
-      else if (o.type === 'rival') drawChariot(x, cx, o.y, '#55613A', LINEN, t + o.lane);
+      else if (o.type === 'rival') drawChariot(x, cx, o.y, '#5A6236', LINEN, t + o.lane);
       else if (o.type === 'coin' && !o.got) drawCoin(x, cx, o.y, t + o.y * 0.01);
     });
     // dust

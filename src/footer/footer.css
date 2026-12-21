@@ -4,7 +4,7 @@
 @font-face { font-family: 'Nirman Sans'; src: url('./fonts/dm-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Nirman Pixel'; src: url('./fonts/silkscreen-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 .nirman-footer {
-  --sepia:#2d0000; --red:#963232; --linen:#f5f0e1; --camo:#87875a; --pine:#1e230f; --gold:#d9b26e;
+  --sepia:#2d0000; --red:#963232; --linen:#f5f0e1; --camo:#87875a; --pine:#1e230f; --gold:#d6c28e;
   --f-logo:'Nirman Logo',serif; --f-head:'Nirman Cinzel',serif; --f-pix:'Nirman Pixel',monospace; --f-body:'Nirman Sans',sans-serif;
   --bw:2.5px; --smooth:cubic-bezier(.2,.8,.2,1);
   box-sizing:border-box; background:var(--pine); color:var(--linen); padding:56px 0 30px; font:16px/1.6 var(--f-body);
@@ -54,3 +54,6 @@
 .nirman-footer-preview .footer-runup{height:100vh;background:#1e230f}
 .nirman-footer .footer-bottom .footer-motto { margin:0; display:inline; text-align:center; }
 @media(max-width:680px){.nirman-footer .footer-logo{font-size:38px}.nirman-footer .footer-badge{width:76px;height:76px}}
+.nirman-footer .footer-brand { flex-direction: column; align-items: flex-start; gap: 10px; }
+.nirman-footer .footer-mesx { display:block; width: min(300px, 80%); height: auto; }
+.nirman-footer .footer-tag { margin: 0 0 6px !important; }

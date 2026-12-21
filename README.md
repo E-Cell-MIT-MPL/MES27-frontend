@@ -18,18 +18,19 @@ On arrival an intro plays over the page (`src/site/intro`): the MES 01 → X ope
 
 | Order | Section | Folder |
 |---|---|---|
-| 1 | Tower game landing | `src/site/game` |
-| 2 | Agenda, "The Ascent Route" | `src/agenda` |
-| 3 | Events (Inauguration, Conceptiō, Pitch Tank…), drawn in the agenda's style | `src/site/components/EventsAscent.jsx` |
-| 4 | Speakers | `src/speakers` |
-| 5 | Sponsors | `src/sponsors` |
-| 6 | Passes | `src/site/pages/Home.jsx` |
-| 7 | Gallery, "Picture the possibility" | `GallerySection` in `src/site/components/Experience.jsx` |
-| 8 | Games (arcade) | `src/site/game/Arcade.jsx`, `ArcadeSection` in `src/site/components/Experience.jsx` |
-| 9 | FAQ | `src/site/pages/Home.jsx` |
-| 10 | Footer | `src/footer` |
+| 1 | Landing: MES X logo, tagline, MES 2026 photos | `src/site/landing` |
+| 2 | Speakers | `src/speakers` |
+| 3 | Agenda, "The Ascent Route" | `src/agenda` |
+| 4 | Events, compact plates in the agenda's style | `src/site/components/EventsAscent.jsx` |
+| 5 | Build · Learn · Connect · Launch | `src/site/pillars` |
+| 6 | Sponsors | `src/sponsors` |
+| 7 | Passes | `src/site/pages/Home.jsx` |
+| 8 | Gallery, "Picture the possibility" | `GallerySection` in `src/site/components/Experience.jsx` |
+| 9 | Games, starting with the Tower of NIRMAN | `src/site/game/Arcade.jsx` |
+| 10 | FAQ | `src/site/pages/Home.jsx` |
+| 11 | Footer | `src/footer` |
 
-Not used any more (safe to delete): `src/site/intro/originFilm.js`, `src/site/intro/wordmark-light.webp`, `src/site/components/SummitAscent.jsx`, `src/site/components/summit-ascent.css`, `src/site/components/Events.jsx`, `src/site/pillars/`.
+Colours are shades of the five official colours only (Sepia, Sanguine, Linen, Camo, Pine). The home page flow is sepia landing → linen speakers → sage programme (agenda + events) → grove pillars → linen sponsors → sanguine passes → parchment gallery → sepia games → camo FAQ → pine footer: red is kept for arrival, the pass and play, neighbouring sections are at least 19 L* apart, and all text passes WCAG AA. The reasoning and every override live in `src/site/styles/flow.css`; section tones are in `src/site/lib/useTones.js` and `src/site/styles/tones.css`. The formal MES X logo is `src/site/brand/MesxLogo.jsx`.
 
 `src/site/styles/sections.css` is the only glue: it stops the shell's global type rules from leaking into the team sections. The nav list lives in `src/site/data/content.js` and `src/footer/footerData.js` (keep them the same).
 

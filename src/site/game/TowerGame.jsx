@@ -13,7 +13,7 @@ const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY)) || 
  * (stacked on phones). The game only takes taps inside its window, and Space only once you have
  * played in it, so the rest of the page behaves like a page. Every few floors an MES fact unlocks.
  */
-export default function TowerGame() {
+export default function TowerGame({ embedded = false }) {
   const hero = useRef(null);
   const stage = useRef(null);
   const canvas = useRef(null);
@@ -133,6 +133,71 @@ export default function TowerGame() {
 
   const toggleMute = () => { setMuted(!mute); setMute(!mute); };
 
+  // the game, in its own arched window
+  const stageEl = (
+      <div
+        ref={stage}
+        className="stage"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        role="application"
+        aria-label="Tower of NIRMAN game. Click or tap to drop a slab."
+      >
+        <div className="stage-plaque"><span>Ludus</span><b>Turris</b><span>{score > 0 ? toRoman(score) : '·'}</span></div>
+        <div className="stage-screen">
+          <canvas ref={canvas} className="hero-canvas" />
+          <div className="hero-sun" aria-hidden="true" />
+
+          <p className="tap-pill"><span className="tap-dot" />Tap to lay the first stone</p>
+
+          <div className="hud" aria-live="polite">
+            <span className="hud-score">{score}</span>
+            <span className="hud-sub">{(score * FLOOR_M).toFixed(1)} m · best {best} · {unlocked}/{MILESTONES.length} facts</span>
+          </div>
+          {pop && <span key={pop.id} className="pop">{pop.text}</span>}
+          {fact && (
+            <div key={fact.id} className="fact-card" role="status">
+              <small>Floor {toRoman(fact.at)} · unlocked</small>
+              <b>{fact.title}</b>
+              <span>{fact.text}</span>
+            </div>
+          )}
+
+          {mode === 'nogl' && <p className="nogl">This browser can’t run the game (WebGL is off).</p>}
+
+          {mode === 'over' && result && (
+            <div className="over" role="dialog" aria-label="Tower finished">
+              <p className="over-kicker">{result.newBest ? 'New record!' : 'Tower complete'}</p>
+              <p className="over-score"><b>{result.n}</b> {result.n === 1 ? 'floor' : 'floors'}</p>
+              <p className="over-m">{(result.n * FLOOR_M).toFixed(1)} m · Rank <b>{result.rank.title}</b> <small>({result.rank.en})</small></p>
+              <p className="over-cmp">
+                {result.facts} of {MILESTONES.length} MES facts unlocked.
+                {result.nextFact && <> Next at floor {result.nextFact.at}: <b>{result.nextFact.title}</b>.</>}
+                {result.passed && <> Taller than {result.passed.name}.</>}
+              </p>
+              <div className="over-actions">
+                <button type="button" className="btn btn-red" onClick={tap}>Build again</button>
+                <button type="button" className="btn btn-paper" onClick={share}>{shared ? 'Link copied!' : 'Challenge a friend'}</button>
+              </div>
+            </div>
+          )}
+
+          <div className="stage-foot">
+            <button type="button" className="icon-btn" onClick={toggleMute} aria-label={mute ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!mute}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+                {mute ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />}
+              </svg>
+            </button>
+            <span className="hero-hint">{mode === 'play' ? 'Tap / Space to drop' : `Best: ${best} ${best === 1 ? 'floor' : 'floors'}`}</span>
+          </div>
+        </div>
+      </div>
+  );
+
+  // in the games section: just the game window, no landing copy around it
+  if (embedded) return <div className={`hero-embed is-${mode}`}>{stageEl}</div>;
+
   return (
     <section id="play" ref={hero} className={`hero hero-split is-${mode}`} data-tone="linen" aria-label="MES 2027 · NIRMAN">
       <div className="wrap hero-grid">
@@ -154,65 +219,7 @@ export default function TowerGame() {
           <p className="hero-play-note">Your first challenge starts here. Tap to drop a slab, build your tower and unlock the summit story.</p>
         </div>
 
-        {/* the game, in its own arched window */}
-        <div
-          ref={stage}
-          className="stage"
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          role="application"
-          aria-label="Tower of NIRMAN game. Click or tap to drop a slab."
-        >
-          <div className="stage-plaque"><span>Ludus</span><b>Turris</b><span>{score > 0 ? toRoman(score) : '·'}</span></div>
-          <div className="stage-screen">
-            <canvas ref={canvas} className="hero-canvas" />
-            <div className="hero-sun" aria-hidden="true" />
-
-            <p className="tap-pill"><span className="tap-dot" />Tap to lay the first stone</p>
-
-            <div className="hud" aria-live="polite">
-              <span className="hud-score">{score}</span>
-              <span className="hud-sub">{(score * FLOOR_M).toFixed(1)} m · best {best} · {unlocked}/{MILESTONES.length} facts</span>
-            </div>
-            {pop && <span key={pop.id} className="pop">{pop.text}</span>}
-            {fact && (
-              <div key={fact.id} className="fact-card" role="status">
-                <small>Floor {toRoman(fact.at)} · unlocked</small>
-                <b>{fact.title}</b>
-                <span>{fact.text}</span>
-              </div>
-            )}
-
-            {mode === 'nogl' && <p className="nogl">This browser can’t run the game (WebGL is off).</p>}
-
-            {mode === 'over' && result && (
-              <div className="over" role="dialog" aria-label="Tower finished">
-                <p className="over-kicker">{result.newBest ? 'New record!' : 'Tower complete'}</p>
-                <p className="over-score"><b>{result.n}</b> {result.n === 1 ? 'floor' : 'floors'}</p>
-                <p className="over-m">{(result.n * FLOOR_M).toFixed(1)} m · Rank <b>{result.rank.title}</b> <small>({result.rank.en})</small></p>
-                <p className="over-cmp">
-                  {result.facts} of {MILESTONES.length} MES facts unlocked.
-                  {result.nextFact && <> Next at floor {result.nextFact.at}: <b>{result.nextFact.title}</b>.</>}
-                  {result.passed && <> Taller than {result.passed.name}.</>}
-                </p>
-                <div className="over-actions">
-                  <button type="button" className="btn btn-red" onClick={tap}>Build again</button>
-                  <button type="button" className="btn btn-paper" onClick={share}>{shared ? 'Link copied!' : 'Challenge a friend'}</button>
-                </div>
-              </div>
-            )}
-
-            <div className="stage-foot">
-              <button type="button" className="icon-btn" onClick={toggleMute} aria-label={mute ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!mute}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-                  {mute ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />}
-                </svg>
-              </button>
-              <span className="hero-hint">{mode === 'play' ? 'Tap / Space to drop' : `Best: ${best} ${best === 1 ? 'floor' : 'floors'}`}</span>
-            </div>
-          </div>
-        </div>
+        {stageEl}
       </div>
     </section>
   );

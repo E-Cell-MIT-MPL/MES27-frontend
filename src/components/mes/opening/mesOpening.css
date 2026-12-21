@@ -19,7 +19,7 @@
   transition: opacity 700ms, color 700ms; opacity: 0; visibility: hidden; pointer-events: none;
 }
 .mes-opening-replay.is-ready { opacity: 1; visibility: visible; pointer-events: auto; }
-.mes-opening-replay:hover, .mes-opening-replay:focus-visible { color: #FFE6B0; }
+.mes-opening-replay:hover, .mes-opening-replay:focus-visible { color: #F5F0E1; }
 .mes-opening-replay:focus-visible { outline: 1px solid rgba(224, 201, 138, .6); outline-offset: 4px; }
 .mes-opening-replay-icon { width: .875rem; height: .875rem; fill: none; stroke: currentColor; }
 @media (min-width: 640px) {

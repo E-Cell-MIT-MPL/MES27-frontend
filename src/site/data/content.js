@@ -6,7 +6,7 @@ export const EVENT = {
   long: 'Manipal Entrepreneurship Summit',
   by: 'E-Cell MIT Manipal',
   theme: 'NIRMAN',
-  tagline: 'Rome wasn’t built in a day. Your startup won’t be either.',
+  tagline: 'Every great city began with a single stone. Come lay yours.',
   passPrice: 'Details soon',
   passUrl: '#/pass',
   venue: 'MIT Manipal campus',
@@ -16,9 +16,9 @@ export const EVENT = {
 };
 
 export const NAV = [
+  { to: '/speakers', label: 'Speakers' },
   { to: '/agenda', label: 'Agenda' },
   { to: '/events', label: 'Events' },
-  { to: '/speakers', label: 'Speakers' },
   { to: '/sponsors', label: 'Sponsors' },
   { to: '/tickets', label: 'Passes' },
   { to: '/arcade', label: 'Games' },

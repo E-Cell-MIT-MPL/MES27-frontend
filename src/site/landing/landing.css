@@ -1,0 +1,79 @@
+/* Landing: warm sand with MES 2026 photographs (no game here any more) */
+.landing {
+  position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; padding: clamp(110px, 14vh, 150px) 0 clamp(60px, 9vh, 96px);
+  /* the opening film's world: deep sepia lifted a little, warmed by the star's glow */
+  background:
+    radial-gradient(42% 52% at 70% 46%, rgba(255, 214, 150, .16), transparent 70%),
+    radial-gradient(80% 70% at 70% 46%, rgba(150, 50, 50, .45), transparent 75%),
+    linear-gradient(180deg, #421111 0%, #4A1414 100%);
+  color: #F5F0E1;
+}
+/* a faint dot grid, as in the agenda */
+.landing::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(245, 240, 225, .09) 1px, transparent 1.4px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+/* the star the film ends on, breathing softly behind the photographs */
+.landing-star { position: absolute; left: 70%; top: 46%; width: 0; height: 0; pointer-events: none; }
+.landing-star i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #FFF8E6;
+  box-shadow: 0 0 18px 8px rgba(255, 214, 150, .55), 0 0 140px 70px rgba(224, 170, 120, .16); animation: landing-breathe 2.6s ease-in-out infinite; }
+@keyframes landing-breathe { 50% { transform: scale(1.35); box-shadow: 0 0 26px 12px rgba(255, 214, 150, .6), 0 0 180px 90px rgba(224, 170, 120, .2); } }
+.landing-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+
+.landing-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0; font: 700 11px/1.4 'DM Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #D6C28E; }
+.landing-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.landing-title { margin: 0 0 18px !important; line-height: 0 !important; }
+.landing-logo { width: min(100%, 560px); height: auto; filter: drop-shadow(0 0 30px rgba(214, 194, 142, .18)); }
+.landing-theme { margin: 10px 0 18px; font: 700 13px/1 'DM Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 225, .72); }
+.landing-theme b { color: #F5F0E1; font-weight: 900; letter-spacing: .3em; }
+.landing-tag { margin: 0; max-width: 20ch; font: 700 clamp(24px, 2.6vw, 38px)/1.12 'DM Sans', sans-serif; letter-spacing: -.035em; color: #F5F0E1; }
+.landing-sub { margin: 16px 0 0; max-width: 46ch; font: italic 400 clamp(16px, 1.4vw, 19px)/1.5 'Newsreader', 'MESX Newsreader', Georgia, serif; color: rgba(245, 240, 225, .72); }
+
+.landing-facts { display: flex; margin: 28px 0 0; border-top: 1px solid rgba(245, 240, 225, .2); border-bottom: 1px solid rgba(245, 240, 225, .2); max-width: 560px; }
+.landing-facts > div { flex: 1; padding: 14px 16px 14px 0; display: flex; flex-direction: column-reverse; gap: 6px; }
+.landing-facts > div + div { border-left: 1px solid rgba(245, 240, 225, .2); padding-left: 16px; }
+.landing-facts dt { font: 700 10px/1 'DM Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 225, .6); }
+.landing-facts dd { margin: 0; font: 900 clamp(26px, 2.6vw, 36px)/1 'DM Sans', sans-serif; letter-spacing: -.04em; color: #D6C28E; }
+.landing-facts dd.small { font-size: clamp(15px, 1.3vw, 18px); letter-spacing: -.01em; line-height: 1.2; color: #F5F0E1; }
+
+.landing-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.landing-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 2px;
+  font: 700 13px/1 'DM Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid rgba(245, 240, 225, .7); color: #F5F0E1; transition: transform .2s, background .2s, color .2s;
+}
+.landing-btn:hover { transform: translateY(-3px); background: rgba(245, 240, 225, .08); }
+.landing-btn.is-solid { background: #963232; border-color: #963232; color: #F5F0E1; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.landing-btn.is-solid:hover { background: #a63a3a; }
+.landing-play { display: inline-block; margin-top: 22px; font: 500 14px/1.4 'DM Sans', sans-serif; color: rgba(245, 240, 225, .7); text-decoration: none; border-bottom: 1px solid rgba(245, 240, 225, .25); }
+.landing-play:hover { color: #D6C28E; border-color: #D6C28E; }
+
+/* three photographs, overlapping like prints on a desk */
+.landing-photos { position: relative; height: clamp(380px, 52vh, 560px); }
+.landing-photo { position: absolute; margin: 0; padding: 10px 10px 36px; background: #F5F0E1; box-shadow: 0 22px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(214, 194, 142, .15);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1); animation: landing-float 7s ease-in-out infinite; }
+.landing-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(.9) sepia(.12); }
+.landing-photo figcaption { position: absolute; left: 12px; right: 12px; bottom: 11px; font: 700 10px/1 'DM Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #963232; }
+.landing-photo.p0 { width: 74%; right: 0; top: 0; transform: rotate(2.5deg); z-index: 2; }
+.landing-photo.p1 { width: 56%; left: 0; top: 38%; transform: rotate(-4deg); z-index: 3; animation-delay: -2.3s; }
+.landing-photo.p2 { width: 50%; right: 4%; bottom: 0; transform: rotate(3deg); z-index: 1; animation-delay: -4.6s; }
+.landing-photo:hover { z-index: 4; }
+@keyframes landing-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+@media (max-width: 900px) {
+  .landing { padding-top: 104px; align-items: flex-start; }
+  .landing-grid { grid-template-columns: 1fr; }
+  .landing-photos { height: clamp(300px, 80vw, 440px); }
+}
+@media (prefers-reduced-motion: reduce) { .landing-photo { animation: none; } }
+
+/* the editions, 01 to X, as the film counts them */
+.landing-editions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; }
+.landing-editions span { min-width: 30px; padding: 6px 0 5px; text-align: center; font: 800 11px/1 'Archivo', 'MESX Archivo', sans-serif; font-stretch: 125%; letter-spacing: .04em;
+  color: rgba(245, 240, 225, .45); border: 1px solid rgba(245, 240, 225, .14); }
+.landing-editions span.is-now { color: #2D0000; background: #D6C28E; border-color: #D6C28E; box-shadow: 0 0 16px rgba(214, 194, 142, .45); }
+.landing-imagined { margin: 14px 0 0; font: italic 300 clamp(15px, 1.3vw, 18px)/1.4 'Newsreader', 'MESX Newsreader', Georgia, serif; color: rgba(245, 240, 225, .66); }
+@media (max-width: 900px) { .landing-star { left: 50%; top: 72%; } }
+@media (prefers-reduced-motion: reduce) { .landing-star i { animation: none; } }

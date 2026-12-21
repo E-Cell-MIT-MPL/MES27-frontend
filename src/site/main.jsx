@@ -19,6 +19,8 @@ import './gateway/gateway.css';
 import './styles/unified.css';
 import './styles/sections.css';
 import App from './App.jsx';
+// colour flow last, so it sits above every component's own styles
+import './styles/flow.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

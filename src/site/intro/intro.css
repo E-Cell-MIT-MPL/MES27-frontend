@@ -17,7 +17,7 @@
   font: 600 11px/1 'DM Sans', system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase;
   color: rgba(224, 201, 138, .6); transition: color .3s;
 }
-.intro-skip:hover, .intro-skip:focus-visible { color: #FFE6B0; }
+.intro-skip:hover, .intro-skip:focus-visible { color: #F5F0E1; }
 
 /* leaving: the star swells a little as the landing page shows through */
 .intro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }

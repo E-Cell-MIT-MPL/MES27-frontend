@@ -5,21 +5,24 @@ import PitchTank from './PitchTank.jsx';
 import ChariotDash from './ChariotDash.jsx';
 import MosaicMatch from './MosaicMatch.jsx';
 import NumeralRush from './NumeralRush.jsx';
+import TowerGame from './TowerGame.jsx';
+
+const Tower = () => <TowerGame embedded />;
 
 /* LUDI NIRMAN: the arcade. Pick a cartridge, play it in the cabinet. */
 const GAMES = [
-  { id: 'chariot', n: 'I', name: 'Chariot Dash', latin: 'Circus Maximus', how: 'Swerve left and right, dodge and grab the gold.', icon: 'wheel', fmt: (b) => `${b} pts`, C: ChariotDash },
-  { id: 'pitch', n: 'II', name: 'Pitch Tank', latin: 'Certamen', how: 'Stop the needle in the gold, three taps.', icon: 'mic', fmt: (b) => `${b}/120`, C: PitchTank },
-  { id: 'mosaic', n: 'III', name: 'Mosaic Match', latin: 'Tessellae', how: 'Flip tiles and find all eight pairs.', icon: 'tiles', fmt: (b) => `${b}s`, C: MosaicMatch },
-  { id: 'numerals', n: 'IV', name: 'Numeral Rush', latin: 'Numeri', how: 'Read and write Roman numerals in 30 s.', icon: 'numeral', fmt: (b) => `${b} right`, C: NumeralRush },
+  { id: 'tower', n: 'I', name: 'Tower of NIRMAN', latin: 'Turris', how: 'Tap to drop each slab and stack the tallest tower.', icon: 'tower', fmt: (b) => `${b} fl`, C: Tower },
+  { id: 'chariot', n: 'II', name: 'Chariot Dash', latin: 'Circus Maximus', how: 'Swerve left and right, dodge and grab the gold.', icon: 'wheel', fmt: (b) => `${b} pts`, C: ChariotDash },
+  { id: 'pitch', n: 'III', name: 'Pitch Tank', latin: 'Certamen', how: 'Stop the needle in the gold, three taps.', icon: 'mic', fmt: (b) => `${b}/120`, C: PitchTank },
+  { id: 'mosaic', n: 'IV', name: 'Mosaic Match', latin: 'Tessellae', how: 'Flip tiles and find all eight pairs.', icon: 'tiles', fmt: (b) => `${b}s`, C: MosaicMatch },
+  { id: 'numerals', n: 'V', name: 'Numeral Rush', latin: 'Numeri', how: 'Read and write Roman numerals in 30 s.', icon: 'numeral', fmt: (b) => `${b} right`, C: NumeralRush },
 ];
 
 export default function Arcade() {
-  const [cur, setCur] = useState('chariot');
+  const [cur, setCur] = useState('tower');
   const [, setTick] = useState(0);
   const g = GAMES.find((x) => x.id === cur);
   const Game = g.C;
-  const towerBest = getBest('tower');
 
   return (
     <div className="ludi">
@@ -35,12 +38,6 @@ export default function Arcade() {
             </button>
           );
         })}
-        <a className="cart cart-link" href="#/play">
-          <span className="cart-n">V</span>
-          <span className="cart-icon"><Icon name="tower" size={34} /></span>
-          <span className="cart-text"><b>Tower of NIRMAN</b><small>Stack the tower at the top of the page.</small></span>
-          <span className="cart-best">{towerBest ? `Best ${towerBest} fl` : 'Play ↑'}</span>
-        </a>
       </div>
 
       <div className="cabinet">
