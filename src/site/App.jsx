@@ -11,10 +11,10 @@ import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Team from './pages/Team.jsx';
 import Pass from './pages/Pass.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
-const PAGES = { home: Home, about: About, team: Team, pass: Pass };
-const TITLES = { home: 'NIRMAN · MES 2027', about: 'About E-Cell · MES 2027', team: 'Team · MES 2027', pass: 'Get your pass · MES 2027' };
-
+const PAGES = { home: Home, about: About, team: Team, pass: Pass ,dashboard: Dashboard};
+const TITLES = { home: 'NIRMAN · MES 2027', about: 'About E-Cell · MES 2027', team: 'Team · MES 2027', pass: 'Get your pass · MES 2027',dashboard: 'Participant portal · MES 2027' };
 const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 // Arrival: the MES 01 → X opening film from the team repo, then the tower-game landing page
 // (src/site/intro). Set SHOW_GATEWAY to true to use nirman-unified's click-to-enter forum instead.
