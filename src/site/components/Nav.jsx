@@ -29,7 +29,7 @@ export default function Nav({ route }) {
           <a key={l.to} href={`#${l.to}`} className={active(l.to) ? 'is-active' : ''}>{l.label}</a>
         ))}
       </nav>
-      <a className="btn btn-red nav-cta" href={EVENT.passUrl} >
+      <a className="btn btn-red nav-cta" href="#/login">
         Get pass <b>{EVENT.passPrice}</b>
       </a>
       <button className="burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">

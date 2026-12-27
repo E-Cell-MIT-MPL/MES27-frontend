@@ -25,7 +25,7 @@ export function PassCard() {
         <p className="ticket-meta">{EVENT.venue} · {EVENT.dates}</p>
       </div>
       <div className="ticket-stub">
-        <a className="btn btn-red btn-big" href="#/pass" >Pass details ↗</a>
+        <a className="btn btn-red btn-big" href="#/login">Pass details ↗</a>
         <span>2027 pass details will be announced here</span>
       </div>
     </div>
