@@ -108,3 +108,13 @@
 .page-dashboard .profile-card:has(.profile-form),
 .page-dashboard .profile-card:has(.profile-form):hover { animation: none; transform: none; }
 .page-dashboard .ticket-card .btn:disabled { opacity: .5; transform: none; box-shadow: none; }
+
+/* The ticket QR: hold the card still so it is easy to scan */
+.page-dashboard .ticket-card:has(.ticket-qr),
+.page-dashboard .ticket-card:has(.ticket-qr):hover { animation: none; transform: none; }
+/* on phones the QR gets its own row and most of the width */
+@media (max-width: 760px) {
+  .page-dashboard .ticket-main:has(.ticket-qr) { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .page-dashboard .ticket-card .ticket-qr { width: min(66vw, 280px); }
+  .page-dashboard .ticket-qr-wrap small { font-size: 11px; }
+}
