@@ -50,7 +50,9 @@ export default function Dashboard() {
       await api('/auth/logout', { method: 'POST' });
       window.location.hash = '#/login';
     } catch (e) {
-      setError(e.message);
+      // 401 = the session already ended, so they are signed out anyway
+      if (e.status === 401) window.location.hash = '#/login';
+      else setError(e.message);
     }
   };
 
@@ -59,6 +61,22 @@ export default function Dashboard() {
       <section className="section page-top auth-page" data-tone="linen">
         <div className="wrap">
           <p>Opening your pass…</p>
+        </div>
+      </section>
+    );
+  }
+
+  // the account could not be loaded (server down): show only the error
+  if (!user) {
+    return (
+      <section className="section page-top auth-page" data-tone="linen">
+        <div className="wrap dashboard-wrap">
+          <p className="auth-error" role="alert">
+            {error || 'Please sign in again.'}
+          </p>
+          <button className="btn btn-paper dash-retry" onClick={() => window.location.reload()}>
+            Try again
+          </button>
         </div>
       </section>
     );

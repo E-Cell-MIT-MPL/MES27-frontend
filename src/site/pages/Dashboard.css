@@ -118,3 +118,7 @@
   .page-dashboard .ticket-card .ticket-qr { width: min(66vw, 280px); }
   .page-dashboard .ticket-qr-wrap small { font-size: 11px; }
 }
+
+/* "Try again" when the account cannot be loaded */
+.page-dashboard .dash-retry,
+.page-dashboard .dash-retry:hover { margin-top: 16px; background: var(--linen); color: #2d0000; }
