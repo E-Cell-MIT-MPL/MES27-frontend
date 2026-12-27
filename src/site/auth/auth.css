@@ -1,0 +1,275 @@
+/* =====================================================================
+   Login: a linen card set like an arch on the sepia ground of the landing,
+   with NIRMAN being built behind it (see LoginBackdrop.jsx).
+   Colours are the five official ones only. Follows the element system in
+   styles/elements.css: 2px corners on controls, 6px on fields and cards,
+   44px+ targets, a 2px focus ring outside a 2px gap, DM Sans for anything
+   you read or press, Archivo for display, Newsreader italic for the line
+   under a title.
+   ===================================================================== */
+
+.auth {
+  --auth-ink: #2D0000;
+  --auth-ink-2: #5E3B36;
+  --auth-red: #963232;
+  --auth-red-hi: #7E2B2B;
+  --auth-gold: #D6C28E;
+  --auth-linen: #F5F0E1;
+  --auth-field: #FBF8EF;
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-bottom: clamp(96px, 14vh, 160px);
+  background:
+    radial-gradient(40% 50% at 72% 44%, rgba(255, 214, 150, .14), transparent 70%),
+    radial-gradient(80% 70% at 72% 44%, rgba(150, 50, 50, .42), transparent 75%),
+    linear-gradient(180deg, #421111 0%, #4A1414 100%);
+  color: var(--auth-linen);
+}
+.auth p { margin: 0; }
+.auth-grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+  gap: clamp(36px, 6vw, 96px); align-items: center;
+}
+
+/* =====================================================================
+   The welcome
+   ===================================================================== */
+.auth-intro { max-width: 520px; animation: auth-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+.auth-logo { width: min(100%, 400px); height: auto; filter: drop-shadow(0 0 28px rgba(214, 194, 142, .16)); }
+.auth-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px !important;
+  font: 700 11px/1.4 'DM Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--auth-gold); }
+.auth-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.auth-lede { margin-top: 18px !important; max-width: 18ch; font: 700 clamp(26px, 2.8vw, 40px)/1.1 'DM Sans', sans-serif; letter-spacing: -.035em; }
+.auth-sub { margin-top: 14px !important; max-width: 44ch; font: italic 400 clamp(16px, 1.4vw, 19px)/1.5 'Newsreader', Georgia, serif; color: rgba(245, 240, 225, .74); }
+.auth-perks { list-style: none; margin: 30px 0 0; padding: 0; max-width: 420px; border-top: 1px solid rgba(245, 240, 225, .18); }
+.auth-perks li { display: flex; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(245, 240, 225, .18);
+  font: 500 15px/1.4 'DM Sans', sans-serif; color: rgba(245, 240, 225, .86);
+  animation: auth-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+.auth-perks li:nth-child(1) { animation-delay: .25s; }
+.auth-perks li:nth-child(2) { animation-delay: .35s; }
+.auth-perks li:nth-child(3) { animation-delay: .45s; }
+.auth-perks b { flex: none; min-width: 26px; font: 900 13px/1 'Archivo', sans-serif; font-stretch: 125%; color: var(--auth-gold); }
+
+/* =====================================================================
+   The card: an arch with a keystone
+   ===================================================================== */
+.auth-card {
+  position: relative; width: 100%;
+  background: var(--auth-linen); color: var(--auth-ink);
+  border: 2px solid var(--auth-ink);
+  border-radius: 50% 50% 6px 6px / 150px 150px 6px 6px;
+  box-shadow: 8px 8px 0 #2D0000, 0 30px 70px rgba(0, 0, 0, .35);
+  animation: auth-set .9s cubic-bezier(.2, .9, .25, 1.05) .1s both;
+}
+/* a fine inner line follows the arch, like a moulding */
+.auth-card::before {
+  content: ''; position: absolute; inset: 7px; pointer-events: none;
+  border: 1px solid rgba(150, 50, 50, .28);
+  border-radius: 50% 50% 3px 3px / 143px 143px 3px 3px;
+}
+.auth-keystone {
+  position: absolute; top: -2px; left: 50%; width: 30px; height: 24px; transform: translateX(-50%);
+  background: var(--auth-red); clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  animation: auth-key .6s cubic-bezier(.2, .9, .25, 1.2) .8s both;
+}
+.auth-arch { position: relative; padding: 62px 34px 0; text-align: center; }
+.auth-kicker { font: 700 12px/1 'DM Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--auth-red); }
+.auth-title {
+  margin: 14px 0 0; font: 800 clamp(32px, 3.4vw, 44px)/1.05 'Archivo', sans-serif; font-stretch: 100%; letter-spacing: -.02em; color: var(--auth-ink);
+}
+.auth-title:focus { outline: none; }
+.auth-title em { font-style: normal; color: var(--auth-red); }
+.auth-meander { margin: 22px -34px 0; color: var(--auth-red); opacity: .38; height: 12px; }
+
+/* =====================================================================
+   The form
+   ===================================================================== */
+.auth-form { display: grid; gap: 16px; padding: 24px 34px 32px; animation: auth-in .45s ease both; }
+.auth-help { font: 400 15px/1.55 'DM Sans', sans-serif; color: var(--auth-ink-2); }
+.auth-notice-slot:empty { margin-bottom: -16px; }
+
+/* focus: the site's gold ring is for dark grounds; on the linen card it is sepia */
+.auth .auth-card :focus-visible { outline: 2px solid var(--auth-ink); outline-offset: 2px; }
+
+.auth-field { display: grid; gap: 8px; }
+.auth-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.auth-field label { font: 700 12px/1 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--auth-ink); }
+.auth-control { position: relative; }
+.auth-control input {
+  display: block; width: 100%; min-height: 52px; padding: 0 16px; margin: 0;
+  font: 500 16px/1.2 'DM Sans', sans-serif; color: var(--auth-ink);
+  background: var(--auth-field); border: 1.5px solid rgba(45, 0, 0, .32); border-radius: 6px;
+  transition: border-color .15s, background-color .15s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.auth-control input::placeholder { color: rgba(45, 0, 0, .42); }
+.auth-control input:hover:not(:disabled) { border-color: rgba(45, 0, 0, .6); }
+.auth-control input:focus { border-color: var(--auth-ink); background: #fff; box-shadow: 0 4px 0 rgba(214, 194, 142, .55); }
+.auth-control input:disabled { opacity: .65; cursor: progress; }
+.auth-control input[type="password"], .auth-control input[name="password"] { padding-right: 56px; }
+.auth-control input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px var(--auth-field) inset; -webkit-text-fill-color: var(--auth-ink); caret-color: var(--auth-ink); }
+.has-error .auth-control input { border-color: var(--auth-red); background: #FBF1EC; }
+.auth-error { display: flex; gap: 8px; align-items: baseline; font: 500 13.5px/1.4 'DM Sans', sans-serif; color: var(--auth-red); animation: auth-in .25s ease both; }
+.auth-error::before { content: ''; flex: none; width: 7px; height: 7px; background: currentColor; transform: translateY(-1px) rotate(45deg); }
+.auth-caps { margin-top: -8px !important; font: 600 13px/1.3 'DM Sans', sans-serif; color: #6E2424; }
+
+.auth-reveal {
+  position: absolute; top: 4px; right: 4px; bottom: 4px; width: 44px; display: grid; place-items: center;
+  border-radius: 4px; color: var(--auth-ink-2); transition: color .15s, background-color .15s;
+}
+.auth-reveal:hover:not(:disabled) { color: var(--auth-ink); background: rgba(150, 50, 50, .08); }
+.auth-reveal:disabled { opacity: .5; cursor: progress; }
+.auth-reveal svg { display: block; }
+
+.auth-link {
+  display: inline; padding: 4px 0; font: 600 13.5px/1.3 'DM Sans', sans-serif; color: var(--auth-red);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;
+  transition: color .15s;
+}
+.auth-link:hover { color: var(--auth-ink); text-decoration-thickness: 2px; }
+
+/* primary: sanguine on the linen card, one per view */
+.auth-submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; margin-top: 4px; padding: 0 24px;
+  background: var(--auth-red); color: var(--auth-linen); border: 2px solid var(--auth-red); border-radius: 2px;
+  font: 700 13px/1 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.auth-submit span[aria-hidden="true"]:not(.auth-spinner) { display: inline-block; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.auth-submit:hover:not(:disabled) { background: var(--auth-red-hi); border-color: var(--auth-red-hi); }
+.auth-submit:hover:not(:disabled) span[aria-hidden="true"] { transform: translateX(4px); }
+.auth-submit:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .18); }
+.auth-submit:disabled { cursor: progress; }
+.auth-submit:disabled:not(.is-busy) { opacity: .6; }
+
+/* Google: a quiet light button, in sentence case as Google asks */
+.auth-google {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 20px;
+  background: #FFFDF8; color: var(--auth-ink); border: 1.5px solid rgba(45, 0, 0, .34); border-radius: 2px;
+  font: 600 15px/1 'DM Sans', sans-serif;
+  transition: border-color .15s, background-color .15s, box-shadow .2s;
+}
+.auth-google:hover:not(:disabled) { border-color: var(--auth-ink); background: #fff; box-shadow: 0 4px 0 rgba(214, 194, 142, .55); }
+.auth-google:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.auth-google:disabled { cursor: progress; }
+.auth-google:disabled:not(.is-busy) { opacity: .6; }
+.auth-google svg { flex: none; }
+
+.auth-or { display: flex; align-items: center; gap: 14px; font: 700 11px/1 'DM Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #7A5C56; }
+.auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: rgba(45, 0, 0, .18); }
+
+.auth-foot { text-align: center; font: 400 14px/1.5 'DM Sans', sans-serif; color: var(--auth-ink-2); }
+
+.auth-notice { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 6px; font: 500 14px/1.45 'DM Sans', sans-serif; animation: auth-in .3s ease both; }
+.auth-notice.is-error { background: #F6E3DC; border: 1px solid var(--auth-red); color: #6E2424; }
+.auth-notice.is-info { background: #EFE9D8; border: 1px dashed #7A5C56; color: #4A1414; }
+.auth-notice-mark { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; margin-top: 0; font: 900 12px/1 'Archivo', sans-serif; }
+.is-error .auth-notice-mark { background: var(--auth-red); color: var(--auth-linen); }
+.is-info .auth-notice-mark { border: 1.5px solid #7A5C56; color: #4A1414; font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+.auth-sent { gap: 14px; }
+
+.auth-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: auth-spin .7s linear infinite; }
+.auth-spinner.is-dark { color: var(--auth-ink); }
+
+/* =====================================================================
+   The backdrop: NIRMAN being built
+   ===================================================================== */
+.auth-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+/* the agenda's faint dot grid, a surveyor's sheet */
+.auth-backdrop::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(245, 240, 225, .085) 1px, transparent 1.4px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 80%); mask-image: linear-gradient(to bottom, #000, transparent 80%);
+}
+.auth-star { position: absolute; left: 72%; top: 44%; width: 0; height: 0; }
+.auth-star i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #FFF8E6; opacity: .7;
+  box-shadow: 0 0 22px 10px rgba(255, 214, 150, .4), 0 0 180px 90px rgba(224, 170, 120, .14); animation: auth-breathe 3.2s ease-in-out infinite; }
+
+/* tesserae, settling as they are laid */
+.auth-tesserae span { position: absolute; display: block; border-radius: 1px; opacity: 0; box-shadow: 0 0 0 1px rgba(45, 0, 0, .25);
+  animation: auth-lay var(--dur) ease-in-out var(--delay) infinite; }
+
+.auth-aqueduct {
+  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(260px, 44vh, 440px);
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent); mask-image: linear-gradient(to top, #000 50%, transparent);
+}
+.auth-aqueduct * { fill: none; stroke: #D6C28E; stroke-linecap: round; stroke-linejoin: round; }
+.aq-survey line { stroke-width: 1; opacity: .16; stroke-dasharray: 1; stroke-dashoffset: 1; animation: auth-draw 2.4s cubic-bezier(.6, .1, .2, 1) forwards; }
+.aq-line path { stroke-width: 1.4; opacity: .28; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: auth-draw 2.2s cubic-bezier(.6, .1, .2, 1) forwards; animation-delay: calc(.3s + var(--i) * .12s); }
+.aq-joints { opacity: 0; animation: auth-fade 1.2s ease forwards; animation-delay: calc(1.8s + var(--i) * .12s); }
+.aq-joints line { stroke-width: 1; }
+.aq-pending { opacity: 0; animation: auth-fade 1.4s ease 2.6s forwards; }
+.aq-pending path { stroke-width: 1.2; stroke-dasharray: 5 7; animation: auth-march 3.5s linear infinite; }
+.aq-compass { opacity: 0; animation: auth-fade 1.4s ease 3s forwards; }
+.aq-compass circle { stroke-width: 1; stroke-dasharray: 2 6; opacity: .5; animation: auth-turn 30s linear infinite; transform-origin: inherit; }
+.aq-stone-rig { animation: auth-stone 8s cubic-bezier(.45, 0, .2, 1) 3.2s infinite both; }
+.aq-stone-rig line { stroke-width: 1; opacity: .3; }
+.aq-stone { fill: rgba(214, 194, 142, .22) !important; stroke-width: 1.2; opacity: .7; }
+
+/* a vignette, so the edges fall away like the opening film */
+.auth-grain { position: absolute; inset: 0; background: radial-gradient(120% 90% at 55% 40%, transparent 55%, rgba(20, 4, 4, .45)); }
+
+/* =====================================================================
+   Motion
+   ===================================================================== */
+@keyframes auth-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes auth-set { from { opacity: 0; transform: translateY(34px) scale(.97); } }
+@keyframes auth-key { from { opacity: 0; transform: translate(-50%, -26px); } }
+@keyframes auth-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+@keyframes auth-draw { to { stroke-dashoffset: 0; } }
+@keyframes auth-fade { to { opacity: .26; } }
+@keyframes auth-march { to { stroke-dashoffset: -24; } }
+@keyframes auth-turn { to { transform: rotate(360deg); } }
+@keyframes auth-breathe { 50% { transform: scale(1.35); box-shadow: 0 0 30px 14px rgba(255, 214, 150, .48), 0 0 220px 110px rgba(224, 170, 120, .18); } }
+@keyframes auth-lay {
+  0% { opacity: 0; transform: translateY(-18px) rotate(calc(var(--rot) + 30deg)) scale(.7); }
+  18% { opacity: var(--o); transform: translateY(0) rotate(var(--rot)) scale(1); }
+  72% { opacity: var(--o); transform: translateY(0) rotate(var(--rot)) scale(1); }
+  100% { opacity: 0; transform: translateY(0) rotate(var(--rot)) scale(.85); }
+}
+/* the next stone is lowered into place, held, then the crane goes back for another */
+@keyframes auth-stone {
+  0% { opacity: 0; transform: translateY(-90px); }
+  12% { opacity: 1; }
+  50% { transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-intro, .auth-perks li, .auth-card, .auth-keystone, .auth-form, .auth-error, .auth-notice { animation: none !important; }
+  .aq-survey line, .aq-line path { animation: none !important; stroke-dashoffset: 0; }
+  .aq-joints, .aq-pending, .aq-compass { animation: none !important; opacity: .26; }
+  .aq-pending path, .aq-compass circle, .auth-star i { animation: none !important; }
+  .aq-stone-rig { animation: none !important; opacity: 1; }
+  .auth-tesserae span { animation: none !important; opacity: var(--o); transform: rotate(var(--rot)); }
+  .auth-spinner { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
+}
+
+/* =====================================================================
+   Smaller screens: one column, the welcome shrinks to the logo and a line
+   ===================================================================== */
+@media (max-width: 900px) {
+  .auth { align-items: flex-start; }
+  .auth-grid { grid-template-columns: 1fr; justify-items: center; gap: 32px; }
+  .auth-intro { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .auth-logo { width: min(72%, 300px); }
+  .auth-eyebrow::before { display: none; }
+  .auth-lede { max-width: 22ch; font-size: clamp(22px, 5.4vw, 30px); }
+  .auth-sub, .auth-perks { display: none; }
+  .auth-card { max-width: 480px; }
+  .auth-star { left: 50%; top: 62%; }
+}
+@media (max-width: 480px) {
+  .auth-card { border-radius: 50% 50% 6px 6px / 110px 110px 6px 6px; box-shadow: 5px 5px 0 #2D0000, 0 24px 50px rgba(0, 0, 0, .35); }
+  .auth-card::before { border-radius: 50% 50% 3px 3px / 103px 103px 3px 3px; }
+  .auth-arch { padding: 50px 22px 0; }
+  .auth-meander { margin-left: -22px; margin-right: -22px; }
+  .auth-form { padding: 20px 22px 26px; }
+  .auth-eyebrow { font-size: 10px; letter-spacing: .16em; }
+}

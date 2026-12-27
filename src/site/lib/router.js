@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-/* Tiny hash router.  #/about, #/team, #/pass are pages.
+/* Tiny hash router.  #/about, #/team, #/pass, #/login are pages.
    Anything else (#/summit, #/faq …) is a section of the home page. */
-const PAGES = ['about', 'team', 'pass'];
+const PAGES = ['about', 'team', 'pass', 'login'];
 
-function parse() {
+export function parse() {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [first] = h.split('?');
   if (PAGES.includes(first)) return { page: first, section: null };
