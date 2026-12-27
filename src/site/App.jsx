@@ -16,6 +16,7 @@ import About from './pages/About.jsx';
 import Team from './pages/Team.jsx';
 import Pass from './pages/Pass.jsx';
 import Login from './auth/Login.jsx';
+import Register from './auth/Register.jsx';  
 import Dashboard from './pages/Dashboard.jsx';
 
 const PAGES = {
@@ -24,6 +25,7 @@ const PAGES = {
   team: Team,
   pass: Pass,
   login: Login,
+  register: Register, 
   dashboard: Dashboard,
 };
 
@@ -33,6 +35,7 @@ const TITLES = {
   team: 'Team · MES 2027',
   pass: 'Get your pass · MES 2027',
   login: 'Sign in · MES 2027',
+  register: 'Create your account · MES 2027', 
   dashboard: 'Participant portal · MES 2027',
 };
 
