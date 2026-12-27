@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
+import { googleError as returnedError } from './lib/authReturn.js';
 import { parse, useRoute, useRouteScroll } from './lib/router.js';
 import { useTones } from './lib/useTones.js';
 import { api, API_BASE_URL } from './lib/api.js';
@@ -17,6 +18,7 @@ import Team from './pages/Team.jsx';
 import Pass from './pages/Pass.jsx';
 import Login from './auth/Login.jsx';
 import Register from './auth/Register.jsx';  
+import Reset from './auth/Reset.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 
 const PAGES = {
@@ -26,6 +28,7 @@ const PAGES = {
   pass: Pass,
   login: Login,
   register: Register, 
+  reset: Reset,
   dashboard: Dashboard,
 };
 
@@ -36,7 +39,8 @@ const TITLES = {
   pass: 'Get your pass · MES 2027',
   login: 'Sign in · MES 2027',
   register: 'Create your account · MES 2027', 
-  dashboard: 'Participant portal · MES 2027',
+  reset: 'Choose a password · MES 2027',
+  dashboard: 'Dashboard · MES 2027',
 };
 
 const reduced =
@@ -49,7 +53,7 @@ const initialPage =
   typeof window !== 'undefined' ? parse().page : 'home';
 
 const skipIntro =
-  reduced || initialPage === 'login' || initialPage === 'dashboard';
+  reduced || ['login', 'register', 'reset', 'dashboard'].includes(initialPage);
 
 if (skipIntro) openGate();
 
@@ -65,11 +69,25 @@ export default function App() {
 
   const route = useRoute();
 
+  // a Google error is shown once, then forgotten when they leave the login page
+  const [googleError, setGoogleError] = useState(returnedError);
+  useEffect(() => {
+    if (route.page !== 'login') setGoogleError('');
+  }, [route.page]);
+
   useRouteScroll(route);
   useTones(route.page);
 
   useEffect(() => {
     document.title = TITLES[route.page] || TITLES.home;
+  }, [route.page]);
+
+  // already signed in? skip the login and register pages
+  useEffect(() => {
+    if (route.page !== 'login' && route.page !== 'register') return;
+    api('/auth/me')
+      .then(() => window.location.replace('#/dashboard'))
+      .catch(() => {});   // not signed in: stay here
   }, [route.page]);
 
   const handleSignIn = useCallback(async ({ email, password }) => {
@@ -103,16 +121,17 @@ export default function App() {
           <Login
             onSignIn={handleSignIn}
             onGoogle={handleGoogle}
+            googleError={googleError}
             onForgotPassword={handleForgotPassword}
           />
         ) : (
-          <Page />
+          <Page onGoogle={handleGoogle} />
         )}
       </main>
 
       <Footer />
 
-      {route.page !== 'login' && <PassBar />}
+      {!['login', 'register', 'reset', 'dashboard'].includes(route.page) && <PassBar />}
 
       {gate && (
         SHOW_GATEWAY ? (

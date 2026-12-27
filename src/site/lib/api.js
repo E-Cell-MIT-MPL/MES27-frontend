@@ -27,8 +27,10 @@ export async function api(path, { method = 'GET', body, ...options } = {}) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok || data.success === false) {
+    // form errors arrive as "phone: Enter exactly 10 digits.", so show only the sentence
+    const message = data.message?.replace(/(^|; )[A-Za-z]+: /g, '$1');
     const error = new Error(
-      data.message || 'Something went wrong. Please try again.'
+      message || 'Something went wrong. Please try again.'
     );
     error.status = response.status;
     throw error;

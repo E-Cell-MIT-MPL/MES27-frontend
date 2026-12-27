@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
    #/login, #/dashboard.
    Anything else is a section of the home page. */
 
-const PAGES = ['about', 'team', 'pass', 'login', 'register', 'dashboard'];
+const PAGES = ['about', 'team', 'pass', 'login', 'register', 'reset', 'dashboard'];
 
 export function parse() {
   const h = window.location.hash.replace(/^#\/?/, '');

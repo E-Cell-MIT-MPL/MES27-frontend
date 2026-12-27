@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
+import CompleteProfile from '../auth/CompleteProfile.jsx';
 import './Dashboard.css';
 
 export default function Dashboard() {
@@ -57,7 +58,7 @@ export default function Dashboard() {
     return (
       <section className="section page-top auth-page" data-tone="linen">
         <div className="wrap">
-          <p>Opening your participant pass…</p>
+          <p>Opening your pass…</p>
         </div>
       </section>
     );
@@ -70,7 +71,7 @@ export default function Dashboard() {
         <div className="dashboard-top">
           <div className="dash-welcome">
             <span className="dash-kicker">
-              ✳ &nbsp; THE PARTICIPANT PORTAL · MES X
+              ✳ &nbsp; MES X
             </span>
 
             <h1>
@@ -130,23 +131,25 @@ export default function Dashboard() {
               <span className="dash-symbol">⌖</span>
             </div>
 
-            <h2>The delegate</h2>
+            <h2>{user?.profileCompleted ? 'The delegate' : 'Complete your profile'}</h2>
 
-            <dl>
+            {user && !user.profileCompleted && <CompleteProfile onDone={setUser} />}
+
+            {user?.profileCompleted && <dl>
               <div>
                 <dt>Name</dt>
                 <dd>{user?.name}</dd>
               </div>
 
               <div>
-                <dt>Email</dt>
+                <dt>Personal email</dt>
                 <dd>{user?.personalEmail}</dd>
               </div>
 
               <div>
                 <dt>Community</dt>
                 <dd>
-                  {user?.userType === 'MIT' ? 'MIT Manipal' : 'Non-MIT'}
+                  {user?.userType === 'MIT' ? 'MIT Manipal' : 'Non MIT'}
                 </dd>
               </div>
 
@@ -163,12 +166,12 @@ export default function Dashboard() {
                   <dd>{user.regNumber}</dd>
                 </div>
               )}
-            </dl>
+            </dl>}
 
-            <span className={`status-chip ${user?.isVerified ? 'is-good' : ''}`}>
-              {user?.isVerified
-                ? '✦ Verified participant'
-                : 'Verification pending'}
+            <span className={`status-chip ${user?.profileCompleted ? 'is-good' : ''}`}>
+              {user?.profileCompleted
+                ? '✦ Profile complete'
+                : 'Profile incomplete'}
             </span>
 
             <span className="profile-watermark">X</span>
@@ -218,10 +221,11 @@ export default function Dashboard() {
                   </span>
                 )}
 
-                {!ticket && (
-                  <a href="#/pass" className="btn btn-red">
-                    Pass information ↗
-                  </a>
+               {!ticket && user?.profileCompleted && (
+                  <a href="#/pass" className="btn btn-red">Get your ticket ↗</a>
+                )}
+               {!ticket && !user?.profileCompleted && (
+                 <button type="button" className="btn btn-red" disabled>Complete your profile first</button>
                 )}
               </div>
 
