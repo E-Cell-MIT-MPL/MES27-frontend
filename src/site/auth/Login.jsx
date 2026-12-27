@@ -20,7 +20,7 @@ const REGISTER_ROUTE = '#/register';
  * Each may return a promise. While it is pending the form shows its busy state;
  * if it throws, the error's message is shown in the card.
  */
-export default function Login({ onSignIn, onGoogle, onForgotPassword }) {
+export default function Login({ onSignIn, onGoogle, onForgotPassword, googleError }) {
   const [view, setView] = useState('signin'); // signin → forgot → sent
   const [email, setEmail] = useState('');
   const heading = useRef(null);
@@ -51,7 +51,7 @@ export default function Login({ onSignIn, onGoogle, onForgotPassword }) {
             </div>
 
             {view === 'signin' && (
-              <SignInForm email={email} setEmail={setEmail} onForgot={() => setView('forgot')} onSignIn={onSignIn} onGoogle={onGoogle} />
+              <SignInForm email={email} setEmail={setEmail} onForgot={() => setView('forgot')} onSignIn={onSignIn} onGoogle={onGoogle} googleError={googleError} />
             )}
             {view === 'forgot' && (
               <ForgotForm email={email} setEmail={setEmail} onBack={() => setView('signin')} onSent={() => setView('sent')} onForgotPassword={onForgotPassword} />
@@ -83,11 +83,11 @@ function Intro() {
 }
 
 /* ---------- sign in ---------- */
-function SignInForm({ email, setEmail, onForgot, onSignIn, onGoogle }) {
+function SignInForm({ email, setEmail, onForgot, onSignIn, onGoogle, googleError }) {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({ email: '', password: '' });
   const [busy, setBusy] = useState(''); // '' | 'password' | 'google'
-  const [notice, setNotice] = useState(null); // { kind: 'error', text }
+  const [notice, setNotice] = useState(googleError ? { kind: 'error', text: googleError } : null); // { kind: 'error', text }
   const emailRef = useRef(null);
   const passRef = useRef(null);
 
@@ -227,7 +227,7 @@ function ForgotForm({ email, setEmail, onBack, onSent, onForgotPassword }) {
 function Sent({ onBack }) {
   return (
     <div className="auth-form auth-sent">
-      <p className="auth-help">If an account exists for that email, a reset link is on its way. It can take a few minutes, so check your spam folder too.</p>
+      <p className="auth-help">If an account exists for that email, a link is on its way. Signed up with Google? Use it to add a password. It can take a few minutes, so check your spam folder too.</p>
       <p className="auth-help">After you reset your password you’ll be signed out everywhere and asked to sign in again.</p>
       <button type="button" className="auth-submit" onClick={onBack}>Back to sign in</button>
     </div>
@@ -322,7 +322,7 @@ function SubmitButton({ busy, disabled, busyLabel, children }) {
   );
 }
 
-function GoogleButton({ onClick, busy, disabled }) {
+export function GoogleButton({ onClick, busy, disabled }) {
   return (
     <button type="button" className={`auth-google ${busy ? 'is-busy' : ''}`} onClick={onClick} disabled={disabled}>
       {busy ? <span className="auth-spinner is-dark" aria-hidden="true" /> : <GoogleIcon />}
